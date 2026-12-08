@@ -1,0 +1,25 @@
+{
+  "name": "QUAN.INVminer.kryptex.win.2.2.0.54",
+  "coin": "QUAN",
+  "items": [
+    {
+      "miner": "custom",
+      "pool_urls": [
+        "stratum+ssl://qtc.kryptex.network:8049",
+        "stratum+ssl://qtc-hk.kryptex.network:8049",
+        "stratum+ssl://qtc-eu.kryptex.network:8049"
+      ],
+      "miner_config": {
+        "miner": "INVminer",
+        "software_version": "2.2.0.54",
+        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.2.0.54/INVminer-rigeos-win-2.2.0.54.zip",
+        "cuda": true,
+        "cpu": false,
+        "opencl": false,
+        "template": "%WAL%.%WORKER_NAME%",
+        "url": "stratum+ssl://qtc.kryptex.network:8049",
+        "pass": "x"
+      }
+    }
+  ]
+}

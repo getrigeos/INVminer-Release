@@ -15,3 +15,14 @@ explicitly requested tested-GPU hashrates in the Release Note: disclose only fin
 public-byte measurements with card counts, power limits and measurement windows.
 
 Native Windows releases may be Windows-only when explicitly requested by the owner. Use a versioned x64 ZIP with native executable, launchers, exact build identity, EULA, dependency notices and release note; preserve the current Linux/HiveOS package and clearly distinguish its installation URL. Native Windows runtime, pool failure/recovery, launcher and package integrity require current physical validation. General integrity, immutability, signatures and note-review requirements still apply.
+
+## Mandatory Flight Sheet Release Gate (Owner Policy, 2026-12-09)
+
+Every public INVminer release MUST update and validate both `hiveos-flysheet/` and `rigeos-win-flysheet/` in this repository (and keep `getrigeos/rigeos-win-client`'s `rigeos-win-flysheet/` synchronized):
+
+1. **Both platforms in `INVminer-Release`**:
+   - `hiveos-flysheet/<COIN>/` (`PROX`, `NEB`, `QUAN`, `NOID`) pointing to `invminer-<version>.tar.gz`.
+   - `rigeos-win-flysheet/<COIN>/` (`PROX`, `NEB`, `QUAN`, `NOID`) pointing to `INVminer-rigeos-win-<version>.zip`, with explicit guidance in `rigeos-win-flysheet/README.md` to pair with **RigeOS Win Client** (`https://github.com/getrigeos/rigeos-win-client/releases/latest`).
+2. **HK and EU separated**: InnovLab Pool flight sheets must be provided separately for **HK (Asia)** (`*.hk.<version>.json`) and **EU (Europe)** (`*.eu.<version>.json`).
+3. **`fast` first, DDoS-protected fallback**: For every coin with `fast-*` endpoints (`PROX`, `NEB`, `QUAN`), all `fast-*` TLS endpoints must strictly precede DDoS-protected fallback TLS endpoints (`hk.innovlab.cc`, `eu3.innovlab.cc`, etc.), and all InnovLab endpoints must use `stratum+ssl://`.
+4. **Automated gate**: `python3 scripts/check-flysheets.py --version <version> --check-urls` and `bash scripts/check-public-release-repo.sh` must PASS before release completion.

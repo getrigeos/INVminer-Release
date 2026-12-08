@@ -18,6 +18,8 @@ assert Path('docs/RELEASE-POLICY.md').is_file()
 print('Public metadata boundary: passed')
 CHECK
 
+python3 scripts/check-flysheets.py
+
 # Every current note must have a review bound to the exact final text.
 notes=(release-notes/v*.md)
 [[ -f ${notes[0]} ]] || { echo 'No public release note found' >&2; exit 1; }

@@ -1,0 +1,27 @@
+{
+  "name": "NEB.INVminer.innovlab.hiveos.hk.2.2.0.54",
+  "isFavorite": false,
+  "items": [
+    {
+      "coin": "NEB",
+      "pool": "configure_in_miner",
+      "pool_urls": [
+        "stratum+ssl://fast-hk1.innovlab.cc:4370",
+        "stratum+ssl://fast-hk2.innovlab.cc:4370",
+        "stratum+ssl://hk.innovlab.cc:4370"
+      ],
+      "miner": "custom",
+      "miner_alt": "invminer",
+      "miner_config": {
+        "miner": "invminer",
+        "software_version": "2.2.0.54",
+        "install_url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.2.0.54/invminer-2.2.0.54.tar.gz",
+        "algo": "neb",
+        "template": "%WAL%.%WORKER_NAME%",
+        "url": "stratum+ssl://fast-hk1.innovlab.cc:4370,stratum+ssl://fast-hk2.innovlab.cc:4370,stratum+ssl://hk.innovlab.cc:4370",
+        "pass": "x",
+        "user_config": "--coin neb"
+      }
+    }
+  ]
+}
