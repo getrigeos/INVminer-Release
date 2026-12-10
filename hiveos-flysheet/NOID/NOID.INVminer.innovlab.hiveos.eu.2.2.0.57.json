@@ -6,10 +6,10 @@
       "coin": "NOID",
       "pool": "configure_in_miner",
       "pool_urls": [
-        "stratum+ssl://eu.innovlab.cc:19601",
-        "stratum+ssl://eu2.innovlab.cc:19601",
-        "stratum+ssl://eu3.innovlab.cc:19601",
-        "stratum+ssl://stratum.innovlab.cc:19601"
+        "stratum+ssl://fast1-ru.innovlab.cc:23843",
+        "stratum+ssl://fast2-ru.innovlab.cc:23843",
+        "stratum+ssl://global.innovlab.cc:23843",
+        "stratum+ssl://eu3.innovlab.cc:23843"
       ],
       "miner": "custom",
       "miner_alt": "invminer",
@@ -19,7 +19,7 @@
         "install_url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.2.0.57/invminer-2.2.0.57.tar.gz",
         "algo": "noid",
         "template": "%WAL%.%WORKER_NAME%",
-        "url": "stratum+ssl://eu.innovlab.cc:19601,stratum+ssl://eu2.innovlab.cc:19601,stratum+ssl://eu3.innovlab.cc:19601,stratum+ssl://stratum.innovlab.cc:19601",
+        "url": "stratum+ssl://fast1-ru.innovlab.cc:23843,stratum+ssl://fast2-ru.innovlab.cc:23843,stratum+ssl://global.innovlab.cc:23843,stratum+ssl://eu3.innovlab.cc:23843",
         "pass": "x",
         "user_config": "--coin noid"
       }

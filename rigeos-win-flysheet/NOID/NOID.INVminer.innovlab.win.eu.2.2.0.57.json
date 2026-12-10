@@ -5,10 +5,10 @@
     {
       "miner": "custom",
       "pool_urls": [
-        "stratum+ssl://eu.innovlab.cc:19601",
-        "stratum+ssl://eu2.innovlab.cc:19601",
-        "stratum+ssl://eu3.innovlab.cc:19601",
-        "stratum+ssl://stratum.innovlab.cc:19601"
+        "stratum+ssl://fast1-ru.innovlab.cc:23843",
+        "stratum+ssl://fast2-ru.innovlab.cc:23843",
+        "stratum+ssl://global.innovlab.cc:23843",
+        "stratum+ssl://eu3.innovlab.cc:23843"
       ],
       "miner_config": {
         "miner": "INVminer",
@@ -18,7 +18,7 @@
         "cpu": false,
         "opencl": false,
         "template": "%WAL%.%WORKER_NAME%",
-        "url": "stratum+ssl://eu.innovlab.cc:19601",
+        "url": "stratum+ssl://fast1-ru.innovlab.cc:23843",
         "pass": "x"
       }
     }
