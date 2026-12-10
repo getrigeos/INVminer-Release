@@ -26,3 +26,10 @@ Every public INVminer release MUST update and validate both `hiveos-flysheet/` a
 2. **HK and EU separated**: InnovLab Pool flight sheets must be provided separately for **HK (Asia)** (`*.hk.<version>.json`) and **EU (Europe)** (`*.eu.<version>.json`).
 3. **`fast` first, DDoS-protected fallback**: For every coin with `fast-*` endpoints (`PROX`, `NEB`, `QUAN`), all `fast-*` TLS endpoints must strictly precede DDoS-protected fallback TLS endpoints (`hk.innovlab.cc`, `eu3.innovlab.cc`, etc.), and all InnovLab endpoints must use `stratum+ssl://`.
 4. **Automated gate**: `python3 scripts/check-flysheets.py --version <version> --check-urls` and `bash scripts/check-public-release-repo.sh` must PASS before release completion.
+
+## Default Discord Release Announcement Template (Owner Policy, 2026-12-10)
+
+Every Discord release announcement MUST follow [docs/DISCORD-ANNOUNCEMENT-TEMPLATE.md](DISCORD-ANNOUNCEMENT-TEMPLATE.md) by default:
+- Never name specific competitor miners (`vs. Other Public Miners (same blocks)` / `对比同块其他公开矿工`).
+- Keep the structure compact: headline + 2-line summary + monospace benchmark table + links (no "Key Highlights" section and no multi-line footnotes below the table).
+- Always include the InnovLab Pool URL (`https://<coin>.innovlab.cc/`), official InnovLab Discord (`https://discord.gg/NDVsmSJ72X`), GitHub Release link, HiveOS URL, HiveOS/Windows flight sheets, and RigeOS Win Client link (GitHub public links only, strictly under Discord's 2,000-character limit per message).
