@@ -10,7 +10,7 @@ All future INVminer Discord release announcements MUST follow this template by d
    - Monospace ```text benchmark table (`0 invalid / 0 rejected`) + at most 1 short comparability note.
    - **No** separate "Key Highlights / 核心亮点" bullet section, and **no** multi-line per-GPU/per-block footnotes below the table.
 3. **Required links (GitHub + InnovLab only)**:
-   - InnovLab Pool URL for the coin (`https://neb.innovlab.cc/`, `https://prox.innovlab.cc/`, `https://quan.innovlab.cc/`, `https://noid.innovlab.cc/`).
+   - Use the coin’s InnovPool URL for new announcements (e.g. `https://noid.innovpool.com/`). The matching `innovlab.cc` site remains available. Copy the full regional endpoint list from **Start Mining** on the linked site. Use the same host suffix in commands, fast nodes and protected backups in both languages.
    - InnovLab official Discord (`https://discord.gg/NDVsmSJ72X`).
    - GitHub Release page (`https://github.com/getrigeos/INVminer-Release/releases/tag/v<VERSION>`).
    - HiveOS Custom Miner URL (`https://github.com/getrigeos/INVminer-Release/releases/download/v<VERSION>/invminer-<VERSION>.tar.gz`).
@@ -43,7 +43,7 @@ GPU                   INVminer v<VERSION>   vs. Other Public Miners (same blocks
 *(Optional 1-line comparability note, e.g., NEB hashrate depends on block models — always compare side-by-side on the same blocks.)*
 
 ### Links & Downloads
-- **InnovLab <COIN> Pool (0% dev fee via TLS)**: https://<coin_lower>.innovlab.cc/
+- **InnovLab <COIN> Pool (0% dev fee via TLS)**: https://<coin_lower>.innovpool.com/
 - **InnovLab Discord**: https://discord.gg/NDVsmSJ72X
 - **GitHub Release (Linux / HiveOS / Windows)**: https://github.com/getrigeos/INVminer-Release/releases/tag/v<VERSION>
 - **HiveOS Custom Miner URL**:
@@ -75,7 +75,7 @@ GPU                   INVminer v<VERSION>   vs. Other Public Miners (same blocks
 *（可选单行说明，例如：NEB 算力会随区块模型变化，欢迎在同区块下直接实测对比。）*
 
 ### 链接与下载
-- **InnovLab <COIN> 矿池（TLS 0% 抽水）**：https://<coin_lower>.innovlab.cc/
+- **InnovLab <COIN> 矿池（TLS 0% 抽水）**：https://<coin_lower>.innovpool.com/
 - **InnovLab 官方 Discord**：https://discord.gg/NDVsmSJ72X
 - **GitHub 正式发布页（Linux / HiveOS / Windows）**：https://github.com/getrigeos/INVminer-Release/releases/tag/v<VERSION>
 - **HiveOS 自定义矿工包链接**：

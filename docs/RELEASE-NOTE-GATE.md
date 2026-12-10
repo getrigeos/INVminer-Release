@@ -28,3 +28,7 @@ Public publication: scripts/check-public-release-repo.sh checks every current re
 Private publication: scripts/publish_private_release.py requires --note-review for both create and update-note, checks it before reading credentials, and binds the live text in its delivery receipt. Bespoke/fast publishers must call the same check before writing and after readback; historical one-time scripts are not future publication entry points.
 
 This gate does not require rebuilding unchanged binaries or repeating GPU tests for note-only edits. Published tags, archives, signatures and original qualification records remain immutable.
+
+## Pool domains for new endpoint tables
+
+New public tables prefer `innovpool.com`. Existing `innovlab.cc` sheets remain supported. Verify each coin’s TLS port and regional failover order on its **Start Mining** page. As of 2026-12-11, the host patterns in `scripts/check-flysheets.py` match only `innovlab.cc`. When releasing JSON with the new suffix, verify that the release gate accepts both official domains and still checks regional hostnames and fast-first order.

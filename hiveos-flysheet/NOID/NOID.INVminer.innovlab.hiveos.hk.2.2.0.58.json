@@ -1,0 +1,28 @@
+{
+  "name": "NOID.INVminer.innovlab.hiveos.hk.2.2.0.58",
+  "isFavorite": false,
+  "items": [
+    {
+      "coin": "NOID",
+      "pool": "configure_in_miner",
+      "pool_urls": [
+        "stratum+ssl://fast-hk1.innovpool.com:23843",
+        "stratum+ssl://fast-hk2.innovpool.com:23843",
+        "stratum+ssl://hk.innovpool.com:23843",
+        "stratum+ssl://hk2.innovpool.com:23843"
+      ],
+      "miner": "custom",
+      "miner_alt": "invminer",
+      "miner_config": {
+        "miner": "invminer",
+        "software_version": "2.2.0.58",
+        "install_url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.2.0.58/invminer-2.2.0.58.tar.gz",
+        "algo": "noid",
+        "template": "%WAL%.%WORKER_NAME%",
+        "url": "stratum+ssl://fast-hk1.innovpool.com:23843,stratum+ssl://fast-hk2.innovpool.com:23843,stratum+ssl://hk.innovpool.com:23843,stratum+ssl://hk2.innovpool.com:23843",
+        "pass": "x",
+        "user_config": "--coin noid"
+      }
+    }
+  ]
+}

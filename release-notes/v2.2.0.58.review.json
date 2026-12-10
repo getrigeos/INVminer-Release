@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "version": "2.2.0.58",
+  "channel": "public",
+  "note_sha256": "29694760a1855adf4497b9882a8ff656649ed1cb6f6c28af4a1093c7bc72eee8",
+  "reviewed_by": "release-automation-20261211",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.2.0.57",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**NEB 1.1.0 Dense-Kepler Zero-Cliff Engine (All Architectures)**: Eliminated severe hashrate cliffs on high-density Kepler blocks (such as `H31993`, `cov0=0.0015`) across Turing (`CMP 30HX`/`40HX`), Ampere (`RTX 30xx`), Ada (`RTX 40xx`), and Blackwell (`RTX 50xx`) via multi-regime dense-Kepler HMMA / native FP16x2 `HFMA2` (`+34%` on TU116 ALU) + `max_sh` auto-tuning (`RTX 4070 Ti: 97.63 MH/s`, `RTX 5070 Ti: 107.19 MH/s`, `CMP 40HX: 18.15 MH/s`, 0 invalid shares) and TESS-filtered compact fallback for 100%-dense blocks, plus a 0.8% joint-coverage floor on the Windows driver host.",
+      "evidence": [
+        "commit:7175cbb2",
+        "commit:23d68438",
+        "commit:854d5c92",
+        "commit:e5440fef",
+        "60003:rtx4070ti_h31993=97.63MH/s,rtx5070ti_h31993=107.19MH/s",
+        "40hx:h31993=18.15MH/s"
+      ]
+    },
+    {
+      "text": "**NEB Windows 999 Fix & 6GB Multi-Block Stability**: Removed the duplicate header-state fold on the Windows driver sparse path (verified `own sparse` PASSED on RTX 3070 Ti with zero 999 errors), fixed the SM75 `IADD3->IMAD` cross-pipe RAW hazard, prevented permanent sparse engine lockout via timed exponential backoff and local self-heal, added cancellable table preparation on rapid block switches, raised late-share grace to 2.5 s, and preserved `ev=0` warm TESS reuse on 6GB CMP 30HX (`120.98 MH/s` on `H31984`, 1.7 GiB headroom).",
+      "evidence": [
+        "commit:75bc6d4d",
+        "commit:b582403f",
+        "commit:854d5c92",
+        "win-60402:rtx3070ti_4coin_selftest_passed",
+        "hive30hx-24:h31984=120.98MH/s_ev0"
+      ]
+    },
+    {
+      "text": "**Signed `pool.control v1` Support**: Added Ed25519-signed remote recovery (`reset_engine`, `restart_process`, `reconnect`, `notice`) with replay protection, hard cooldowns, and `--pool-control=all|engine|notice|off` across NEB Native (`ctrl1`, frames `11`/`12`), NEB/QUAN/NOID Stratum, and Proxima.",
+      "evidence": [
+        "commit:00a2033b",
+        "commit:b582403f",
+        "commit:23d68438",
+        "40hx:pool_control_wire_frames_11_12_passed"
+      ]
+    },
+    {
+      "text": "**Dual-Domain Support (`innovpool.com` & `innovlab.cc`) & Smaller Packages**: Full TLS support and 0% InnovPool fee recognition for both `*.innovpool.com` and `*.innovlab.cc`, while further reducing archive sizes (`HiveOS: 40.3 MiB`, `Linux CUDA 12: 23.3 MiB`, `Linux CUDA 13: 20.4 MiB`, `Windows x64: 19.2 MiB`) with `GLIBC <= 2.30` (CUDA 12) and `GLIBC <= 2.34` (CUDA 13).",
+      "evidence": [
+        "commit:00a2033b",
+        "commit:811ecd7e",
+        "40hx:4coin_dual_domain_innovpool_innovlab_passed",
+        "nl4090:cuda12_glibc2.30_23.3MiB_cuda13_glibc2.34_20.4MiB"
+      ]
+    },
+    {
+      "text": "**Cross-Coin Stability, Security & Usability Hardening**: Downgraded single-GPU QUAN/NOID candidate faults to device-scoped recovery, disabled default temperature stop/pause kills, unified `PCI_BUS_ID` device ordering and coin aliases (`prox`/`quantus`/`nebhash`) across all coins and HiveOS `h-select.py`/`h-config.sh`, added early cross-coin wallet validation (exit code 2), fixed NEB stale reporting in HiveOS/mmpOS and Proxima fee display math, hardened dataset SHA-256/BLAKE3 verification, anonymized default telemetry to wallet hashes, and eliminated periodic WARN banner noise.",
+      "evidence": [
+        "commit:854d5c92",
+        "commit:19894477",
+        "commit:62c156db",
+        "commit:209c7da0",
+        "review.md:S1_S2_hardening"
+      ]
+    }
+  ]
+}

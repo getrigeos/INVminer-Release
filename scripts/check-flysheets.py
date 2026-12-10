@@ -28,9 +28,9 @@ COINS = ("PROX", "NEB", "QUAN", "NOID")
 FAST_COINS = ("PROX", "NEB", "QUAN", "NOID")
 REGIONS = ("hk", "eu")
 
-HK_HOST_RE = re.compile(r"^(?:fast-hk\d+|hk\d*)\.innovlab\.cc$")
-EU_HOST_RE = re.compile(r"^(?:fast\d+-ru|global|eu\d*|neb|stratum)\.innovlab\.cc$")
-FAST_HOST_RE = re.compile(r"^fast(?:\d+-ru|-hk\d+)\.innovlab\.cc$")
+HK_HOST_RE = re.compile(r"^(?:fast-hk\d+|hk\d*)\.(?:innovpool\.com|innovlab\.cc)$")
+EU_HOST_RE = re.compile(r"^(?:fast\d+-ru|global|eu\d*|neb|stratum)\.(?:innovpool\.com|innovlab\.cc)$")
+FAST_HOST_RE = re.compile(r"^fast(?:\d+-ru|-hk\d+)\.(?:innovpool\.com|innovlab\.cc)$")
 
 
 def extract_host(url: str) -> str:
