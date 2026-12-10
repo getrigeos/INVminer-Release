@@ -24,8 +24,9 @@ Every public INVminer release MUST update and validate both `hiveos-flysheet/` a
    - `hiveos-flysheet/<COIN>/` (`PROX`, `NEB`, `QUAN`, `NOID`) pointing to `invminer-<version>.tar.gz`.
    - `rigeos-win-flysheet/<COIN>/` (`PROX`, `NEB`, `QUAN`, `NOID`) pointing to `INVminer-rigeos-win-<version>.zip`, with explicit guidance in `rigeos-win-flysheet/README.md` to pair with **RigeOS Win Client** (`https://github.com/getrigeos/rigeos-win-client/releases/latest`).
 2. **HK and EU separated**: InnovLab Pool flight sheets must be provided separately for **HK (Asia)** (`*.hk.<version>.json`) and **EU (Europe)** (`*.eu.<version>.json`).
-3. **`fast` first, DDoS-protected fallback**: For every coin with `fast-*` endpoints (`PROX`, `NEB`, `QUAN`), all `fast-*` TLS endpoints must strictly precede DDoS-protected fallback TLS endpoints (`hk.innovlab.cc`, `eu3.innovlab.cc`, etc.), and all InnovLab endpoints must use `stratum+ssl://`.
-4. **Automated gate**: `python3 scripts/check-flysheets.py --version <version> --check-urls` and `bash scripts/check-public-release-repo.sh` must PASS before release completion.
+3. **`fast` first, DDoS-protected fallback (ALL 4 coins)**: For every coin (`PROX`, `NEB`, `QUAN`, `NOID`), all `fast-*` TLS endpoints must strictly precede DDoS-protected fallback TLS endpoints (`hk.innovlab.cc`, `global.innovlab.cc`, `eu3.innovlab.cc`, etc.), and all InnovLab endpoints must use `stratum+ssl://`.
+4. **Live pool-portal verification before every release (Owner Policy, 2026-12-10)**: Before publishing any release or updating flight sheets, verify the live published endpoints, ports, and regional order directly against `https://prox.innovlab.cc/`, `https://neb.innovlab.cc/`, `https://quan.innovlab.cc/`, and `https://noid.innovlab.cc/` (never blindly reuse legacy ports/hosts without checking).
+5. **Automated gate**: `python3 scripts/check-flysheets.py --version <version> --check-urls --check-pools` and `bash scripts/check-public-release-repo.sh` must PASS before release completion.
 
 ## Default Discord Release Announcement Template (Owner Policy, 2026-12-10)
 

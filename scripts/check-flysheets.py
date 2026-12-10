@@ -19,6 +19,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+import socket
 import sys
 import urllib.request
 
@@ -72,10 +73,22 @@ def check_http_ok(url: str) -> None:
         raise ValueError(f"HEAD {url} failed: HTTP {e.code}") from e
 
 
+def check_pool_reachable(url: str) -> None:
+    rest = url.split("://", 1)[1]
+    host, port_s = rest.rsplit(":", 1)
+    port = int(port_s)
+    try:
+        with socket.create_connection((host, port), timeout=5):
+            pass
+    except OSError as e:
+        raise ValueError(f"TCP connect failed for pool endpoint {url}: {e}") from e
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", help="Expected version (e.g. 2.2.0.54); inferred if omitted")
     ap.add_argument("--check-urls", action="store_true", help="Verify install_url HTTP reachability")
+    ap.add_argument("--check-pools", action="store_true", help="Verify TCP reachability of every pool endpoint")
     args = ap.parse_args()
 
     hive_root = ROOT / "hiveos-flysheet"
@@ -98,6 +111,7 @@ def main() -> None:
     expected_hive_url = f"https://github.com/getrigeos/INVminer-Release/releases/download/v{version}/invminer-{version}.tar.gz"
     expected_win_url = f"https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v{version}/INVminer-rigeos-win-{version}.zip"
     urls_to_check: set[str] = set()
+    pools_to_check: set[str] = set()
 
     for coin in COINS:
         for region in REGIONS:
@@ -120,6 +134,7 @@ def main() -> None:
             if mc.get("url") != ",".join(pool_urls):
                 sys.exit(f"FAIL: {h_path} miner_config.url must match ordered pool_urls")
             urls_to_check.add(mc["install_url"])
+            pools_to_check.update(pool_urls)
 
             # Windows sheet
             w_stem = f"{coin}.INVminer.innovlab.win.{region}.{version}"
@@ -135,9 +150,12 @@ def main() -> None:
                 sys.exit(f"FAIL: {w_path} version/install_url mismatch")
             w_urls = w_item.get("pool_urls", [])
             check_pool_order(coin, region, w_urls, w_path)
+            if w_urls != pool_urls:
+                sys.exit(f"FAIL: {w_path} pool_urls differ from HiveOS sheet {h_path}")
             if w_mc.get("url") != w_urls[0]:
                 sys.exit(f"FAIL: {w_path} primary url must equal pool_urls[0]")
             urls_to_check.add(w_mc["install_url"])
+            pools_to_check.update(w_urls)
 
     # Ensure no stale versions remain
     for root_dir in (hive_root, win_root):
@@ -160,6 +178,11 @@ def main() -> None:
         for u in sorted(urls_to_check):
             check_http_ok(u)
             print(f"URL_OK {u}")
+
+    if args.check_pools:
+        for p in sorted(pools_to_check):
+            check_pool_reachable(p)
+            print(f"POOL_OK {p}")
 
     print(f"FLYSHEET_GATE PASSED version={version} coins={','.join(COINS)} regions=hk,eu")
 
