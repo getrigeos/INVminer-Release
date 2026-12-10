@@ -18,8 +18,8 @@ Each JSON file is a paste-ready flight sheet without a wallet. InnovLab Pool she
 | **QUAN** | HK (InnovLab) | [QUAN.INVminer.innovlab.win.hk.2.2.0.57.json](QUAN/QUAN.INVminer.innovlab.win.hk.2.2.0.57.json) | `fast-hk1:23543` → `fast-hk2:23543` → `hk:23543` |
 | **QUAN** | EU (InnovLab) | [QUAN.INVminer.innovlab.win.eu.2.2.0.57.json](QUAN/QUAN.INVminer.innovlab.win.eu.2.2.0.57.json) | `fast1-ru:23543` → `fast2-ru:23543` → `eu3:23543` → `eu2:17601` → `eu:17601` |
 | **QUAN** | Kryptex | [QUAN.INVminer.kryptex.win.2.2.0.57.json](QUAN/QUAN.INVminer.kryptex.win.2.2.0.57.json) | `qtc.kryptex.network:8049` → `qtc-hk` → `qtc-eu` |
-| **NOID** | HK (InnovLab) | [NOID.INVminer.innovlab.win.hk.2.2.0.57.json](NOID/NOID.INVminer.innovlab.win.hk.2.2.0.57.json) | `hk:19601` → `hk2:19601` → `hk3:19601` |
-| **NOID** | EU (InnovLab) | [NOID.INVminer.innovlab.win.eu.2.2.0.57.json](NOID/NOID.INVminer.innovlab.win.eu.2.2.0.57.json) | `eu:19601` → `eu2:19601` → `eu3:19601` → `stratum:19601` |
+| **NOID** | HK (InnovLab) | [NOID.INVminer.innovlab.win.hk.2.2.0.57.json](NOID/NOID.INVminer.innovlab.win.hk.2.2.0.57.json) | `fast-hk1:23843` → `fast-hk2:23843` → `hk:23843` → `hk2:23843` → `hk3:23843` |
+| **NOID** | EU (InnovLab) | [NOID.INVminer.innovlab.win.eu.2.2.0.57.json](NOID/NOID.INVminer.innovlab.win.eu.2.2.0.57.json) | `fast1-ru:23843` → `fast2-ru:23843` → `global:23843` → `eu3:23843` |
 
 ## Usage with RigeOS Win Client
 
@@ -52,8 +52,8 @@ For HiveOS / Linux rigs, see [hiveos-flysheet](../hiveos-flysheet/README.md).
 | **QUAN** | HK（InnovLab） | [QUAN.INVminer.innovlab.win.hk.2.2.0.57.json](QUAN/QUAN.INVminer.innovlab.win.hk.2.2.0.57.json) | `fast-hk1:23543` → `fast-hk2:23543` → `hk:23543` |
 | **QUAN** | EU（InnovLab） | [QUAN.INVminer.innovlab.win.eu.2.2.0.57.json](QUAN/QUAN.INVminer.innovlab.win.eu.2.2.0.57.json) | `fast1-ru:23543` → `fast2-ru:23543` → `eu3:23543` → `eu2:17601` → `eu:17601` |
 | **QUAN** | Kryptex | [QUAN.INVminer.kryptex.win.2.2.0.57.json](QUAN/QUAN.INVminer.kryptex.win.2.2.0.57.json) | `qtc.kryptex.network:8049` → `qtc-hk` → `qtc-eu` |
-| **NOID** | HK（InnovLab） | [NOID.INVminer.innovlab.win.hk.2.2.0.57.json](NOID/NOID.INVminer.innovlab.win.hk.2.2.0.57.json) | `hk:19601` → `hk2:19601` → `hk3:19601` |
-| **NOID** | EU（InnovLab） | [NOID.INVminer.innovlab.win.eu.2.2.0.57.json](NOID/NOID.INVminer.innovlab.win.eu.2.2.0.57.json) | `eu:19601` → `eu2:19601` → `eu3:19601` → `stratum:19601` |
+| **NOID** | HK（InnovLab） | [NOID.INVminer.innovlab.win.hk.2.2.0.57.json](NOID/NOID.INVminer.innovlab.win.hk.2.2.0.57.json) | `fast-hk1:23843` → `fast-hk2:23843` → `hk:23843` → `hk2:23843` → `hk3:23843` |
+| **NOID** | EU（InnovLab） | [NOID.INVminer.innovlab.win.eu.2.2.0.57.json](NOID/NOID.INVminer.innovlab.win.eu.2.2.0.57.json) | `fast1-ru:23843` → `fast2-ru:23843` → `global:23843` → `eu3:23843` |
 
 ### 配合 RigeOS Win Client 使用步骤
 

@@ -16,8 +16,8 @@ Paste-ready HiveOS Custom Miner flight sheets for **INVminer v2.2.0.57** (`invmi
 | **NEB** | EU (Europe) | [NEB.INVminer.innovlab.hiveos.eu.2.2.0.57.json](NEB/NEB.INVminer.innovlab.hiveos.eu.2.2.0.57.json) | `fast1-ru:4370` → `fast2-ru:4370` → `eu3:4370` → `neb:4370` |
 | **QUAN** | HK (Asia) | [QUAN.INVminer.innovlab.hiveos.hk.2.2.0.57.json](QUAN/QUAN.INVminer.innovlab.hiveos.hk.2.2.0.57.json) | `fast-hk1:23543` → `fast-hk2:23543` → `hk:23543` |
 | **QUAN** | EU (Europe) | [QUAN.INVminer.innovlab.hiveos.eu.2.2.0.57.json](QUAN/QUAN.INVminer.innovlab.hiveos.eu.2.2.0.57.json) | `fast1-ru:23543` → `fast2-ru:23543` → `eu3:23543` → `eu2:17601` → `eu:17601` |
-| **NOID** | HK (Asia) | [NOID.INVminer.innovlab.hiveos.hk.2.2.0.57.json](NOID/NOID.INVminer.innovlab.hiveos.hk.2.2.0.57.json) | `hk:19601` → `hk2:19601` → `hk3:19601` |
-| **NOID** | EU (Europe) | [NOID.INVminer.innovlab.hiveos.eu.2.2.0.57.json](NOID/NOID.INVminer.innovlab.hiveos.eu.2.2.0.57.json) | `eu:19601` → `eu2:19601` → `eu3:19601` → `stratum:19601` |
+| **NOID** | HK (Asia) | [NOID.INVminer.innovlab.hiveos.hk.2.2.0.57.json](NOID/NOID.INVminer.innovlab.hiveos.hk.2.2.0.57.json) | `fast-hk1:23843` → `fast-hk2:23843` → `hk:23843` → `hk2:23843` → `hk3:23843` |
+| **NOID** | EU (Europe) | [NOID.INVminer.innovlab.hiveos.eu.2.2.0.57.json](NOID/NOID.INVminer.innovlab.hiveos.eu.2.2.0.57.json) | `fast1-ru:23843` → `fast2-ru:23843` → `global:23843` → `eu3:23843` |
 
 ## Usage
 
@@ -49,8 +49,8 @@ For Windows rigs, see [rigeos-win-flysheet](../rigeos-win-flysheet/README.md) (f
 | **NEB** | EU（欧洲） | [NEB.INVminer.innovlab.hiveos.eu.2.2.0.57.json](NEB/NEB.INVminer.innovlab.hiveos.eu.2.2.0.57.json) | `fast1-ru:4370` → `fast2-ru:4370` → `eu3:4370` → `neb:4370` |
 | **QUAN** | HK（亚洲） | [QUAN.INVminer.innovlab.hiveos.hk.2.2.0.57.json](QUAN/QUAN.INVminer.innovlab.hiveos.hk.2.2.0.57.json) | `fast-hk1:23543` → `fast-hk2:23543` → `hk:23543` |
 | **QUAN** | EU（欧洲） | [QUAN.INVminer.innovlab.hiveos.eu.2.2.0.57.json](QUAN/QUAN.INVminer.innovlab.hiveos.eu.2.2.0.57.json) | `fast1-ru:23543` → `fast2-ru:23543` → `eu3:23543` → `eu2:17601` → `eu:17601` |
-| **NOID** | HK（亚洲） | [NOID.INVminer.innovlab.hiveos.hk.2.2.0.57.json](NOID/NOID.INVminer.innovlab.hiveos.hk.2.2.0.57.json) | `hk:19601` → `hk2:19601` → `hk3:19601` |
-| **NOID** | EU（欧洲） | [NOID.INVminer.innovlab.hiveos.eu.2.2.0.57.json](NOID/NOID.INVminer.innovlab.hiveos.eu.2.2.0.57.json) | `eu:19601` → `eu2:19601` → `eu3:19601` → `stratum:19601` |
+| **NOID** | HK（亚洲） | [NOID.INVminer.innovlab.hiveos.hk.2.2.0.57.json](NOID/NOID.INVminer.innovlab.hiveos.hk.2.2.0.57.json) | `fast-hk1:23843` → `fast-hk2:23843` → `hk:23843` → `hk2:23843` → `hk3:23843` |
+| **NOID** | EU（欧洲） | [NOID.INVminer.innovlab.hiveos.eu.2.2.0.57.json](NOID/NOID.INVminer.innovlab.hiveos.eu.2.2.0.57.json) | `fast1-ru:23843` → `fast2-ru:23843` → `global:23843` → `eu3:23843` |
 
 ### 使用方法
 
