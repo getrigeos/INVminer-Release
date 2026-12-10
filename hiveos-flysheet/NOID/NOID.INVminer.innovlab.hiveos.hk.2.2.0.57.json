@@ -1,5 +1,5 @@
 {
-  "name": "NOID.INVminer.innovlab.hiveos.hk.2.2.0.56",
+  "name": "NOID.INVminer.innovlab.hiveos.hk.2.2.0.57",
   "isFavorite": false,
   "items": [
     {
@@ -14,8 +14,8 @@
       "miner_alt": "invminer",
       "miner_config": {
         "miner": "invminer",
-        "software_version": "2.2.0.56",
-        "install_url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.2.0.56/invminer-2.2.0.56.tar.gz",
+        "software_version": "2.2.0.57",
+        "install_url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.2.0.57/invminer-2.2.0.57.tar.gz",
         "algo": "noid",
         "template": "%WAL%.%WORKER_NAME%",
         "url": "stratum+ssl://hk.innovlab.cc:19601,stratum+ssl://hk2.innovlab.cc:19601,stratum+ssl://hk3.innovlab.cc:19601",
