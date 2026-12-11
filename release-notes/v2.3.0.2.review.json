@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "version": "2.3.0.2",
+  "channel": "public",
+  "note_sha256": "c62a22974efc3a84727eed6a8915b94cf7c89c1267995e8d18bbf0a8db75f24d",
+  "reviewed_by": "release-automation-20261212",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.1",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**MCA Multi-GPU Sawtooth / 0 H/s / Low-Hashrate Fix**: Shortened MCA kernel request cadence from ~10 s / 40 s slice to ~3.5 s / ~7 s slice so GPUs running at lower power limits or under thermal throttling never trip the 30-second runtime stale-expiry threshold that previously caused multi-GPU rigs to drop individual cards to `0 H/s` or oscillate wildly.",
+      "evidence": [
+        "commit:53f00fd1",
+        "commit:bba9bc76",
+        "hive30hx-24:6x30hx_steady_21_accepted_0_rejected_0_stale"
+      ]
+    },
+    {
+      "text": "**PCIe 1-to-4 Riser & Chipset-Lane Compatibility**: Removed cross-PCIe host-memory `atomicExch` and `__threadfence_system()` from the MCA persistent kernel (`host_done` is `NULL` during normal mining; `cancel_all()` reads exact `done_count` via 4-byte DtoH, startup probes use non-atomic `st.global.wt.s32`, and `stop_flag` uses `ld.global.cv.s32`), restoring full compatibility on B250 / H110 / PCIe x1 1-to-4 splitter risers.",
+      "evidence": [
+        "commit:53f00fd1",
+        "commit:bba9bc76",
+        "mca_v2.cu:zero_host_atomic_non_atomic_wt_cv"
+      ]
+    },
+    {
+      "text": "**Turing SUB=2 Mega-Kernel (`w4_s2_ef_m16` / `w4_s2_ef_m32`, 0 Stack / 0 Spill)**: Added checkpoint-halved Turing variants cutting checkpoint VRAM and DRAM traffic in half, boosting **CMP 50HX** by **+6.7%** (`8.93 → 9.52 KH/s` at 160 W stock; `9.86–9.94 KH/s` with `+120..+150` core offset @ ~155 W) while keeping CMP 40HX, RTX 40/50 series, and all other coins at full speed with zero regression.",
+      "evidence": [
+        "commit:53f00fd1",
+        "commit:bba9bc76",
+        "50hx:8.925->9.519KH/s(+6.66%)_coff150=9.940KH/s",
+        "40hx:5.935-6.015KH/s_0pct_regression"
+      ]
+    },
+    {
+      "text": "**Weak-CPU, Low-RAM & 6 GB VRAM Multi-GPU Hardening**: Enabled `CU_CTX_SCHED_BLOCKING_SYNC` by default, raised poll sleep to `5 ms` (10x lower CPU wakeups), added adaptive share verification (`verifier_threads=1` with fast-path CPU throttling protection), unpacked the MCA fatbin once per process and loaded only required kernels per GPU (-27% host RAM peak), added automatic VRAM fallback (`85% → 70% → 55% → 40%`) plus Windows WDDM reserve headroom, and shared in-process sibling auto-tune results (cutting 6-GPU cold start from ~70 s to ~17 s and 12-GPU cold start from ~144 s to ~14 s).",
+      "evidence": [
+        "commit:53f00fd1",
+        "commit:05244eb1",
+        "commit:b5dd0a40",
+        "commit:bba9bc76",
+        "40hx:VmHWM_210.1->153.6MiB(-26.9%)",
+        "hive30hx-24:6gpu_coldstart_70s->17s_cpu_lt_3pct",
+        "60402:win_rtx3070ti_5coin_selftest_pass"
+      ]
+    },
+    {
+      "text": "**All v2.3.0.1 Improvements Preserved**: Includes NOID Round-2/3/4 (+6.6% to +12.0% vs v2.2.0.57), NEB 1.1.0 multi-regime zero-cliff engine & Windows 999 fix, QUAN/PROX optimizations, `pool.control v1`, dual-domain `innovpool.com` / `innovlab.cc` support, and compact 33.3 MiB HiveOS dual-CUDA archive (`GLIBC <= 2.30` / `<= 2.34`).",
+      "evidence": [
+        "commit:c75b4623",
+        "commit:bba9bc76",
+        "nl4090:hiveos=33.27MiB_glibc<=2.30_cuda13<=2.34",
+        "60402:win=20.27MiB"
+      ]
+    }
+  ]
+}

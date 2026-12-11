@@ -1,6 +1,6 @@
 # rigeos-win-flysheet (For RigeOS Win Client)
 
-> **IMPORTANT**: These Windows flight sheets are designed for **[RigeOS Win Client](https://github.com/getrigeos/rigeos-win-client/releases/latest)** (`v0.1.39+`, latest `v0.1.57`). They reference the official R-scripts wrapper package (`INVminer-rigeos-win-2.3.0.1.zip`) from [getrigeos/INVminer-rigeos-win-release](https://github.com/getrigeos/INVminer-rigeos-win-release/releases/tag/v2.3.0.1), which bundles the unmodified official Windows binaries.
+> **IMPORTANT**: These Windows flight sheets are designed for **[RigeOS Win Client](https://github.com/getrigeos/rigeos-win-client/releases/latest)** (`v0.1.39+`, latest `v0.1.57`). They reference the official R-scripts wrapper package (`INVminer-rigeos-win-2.3.0.2.zip`) from [getrigeos/INVminer-rigeos-win-release](https://github.com/getrigeos/INVminer-rigeos-win-release/releases/tag/v2.3.0.2), which bundles the unmodified official Windows binaries.
 >
 > - **Download RigeOS Win Client**: <https://github.com/getrigeos/rigeos-win-client/releases/latest>
 > - **Direct Installer (`.exe`)**: <https://github.com/getrigeos/rigeos-win-client/releases/download/rigeosclient-v0.1.57/RigeOS-Win-Client-Setup-0.1.57.exe>
@@ -13,24 +13,24 @@ Each JSON file is a paste-ready flight sheet without a wallet. InnovPool / Innov
 
 | Coin | Region / Pool | Flight Sheet | Ordered TLS Pools (`fast` first → DDoS-protected fallback) |
 | --- | --- | --- | --- |
-| **MCA** | HK (InnovPool) | [MCA.INVminer.innovlab.win.hk.2.3.0.1.json](MCA/MCA.INVminer.innovlab.win.hk.2.3.0.1.json) | `fast-hk1:23943` → `fast-hk2:23943` → `hk:23943` → `hk2:23943` |
-| **MCA** | EU (InnovPool) | [MCA.INVminer.innovlab.win.eu.2.3.0.1.json](MCA/MCA.INVminer.innovlab.win.eu.2.3.0.1.json) | `fast1-ru:23943` → `fast2-ru:23943` → `eu3:23943` → `global:23943` |
-| **NOID** | HK (InnovPool) | [NOID.INVminer.innovlab.win.hk.2.3.0.1.json](NOID/NOID.INVminer.innovlab.win.hk.2.3.0.1.json) | `fast-hk1:23843` → `fast-hk2:23843` → `hk:23843` → `hk2:23843` |
-| **NOID** | EU (InnovPool) | [NOID.INVminer.innovlab.win.eu.2.3.0.1.json](NOID/NOID.INVminer.innovlab.win.eu.2.3.0.1.json) | `fast1-ru:23843` → `fast2-ru:23843` → `global:23843` |
-| **NEB** | HK (InnovPool) | [NEB.INVminer.innovlab.win.hk.2.3.0.1.json](NEB/NEB.INVminer.innovlab.win.hk.2.3.0.1.json) | `fast-hk1:4370` → `fast-hk2:4370` → `hk:4370` |
-| **NEB** | EU (InnovPool) | [NEB.INVminer.innovlab.win.eu.2.3.0.1.json](NEB/NEB.INVminer.innovlab.win.eu.2.3.0.1.json) | `fast1-ru:4370` → `fast2-ru:4370` → `eu3:4370` → `neb:4370` |
-| **PROX** | HK (InnovPool) | [PROX.INVminer.innovlab.win.hk.2.3.0.1.json](PROX/PROX.INVminer.innovlab.win.hk.2.3.0.1.json) | `fast-hk1:19701` → `fast-hk2:19701` → `hk:19701` |
-| **PROX** | EU (InnovPool) | [PROX.INVminer.innovlab.win.eu.2.3.0.1.json](PROX/PROX.INVminer.innovlab.win.eu.2.3.0.1.json) | `fast1-ru:19701` → `fast2-ru:19701` → `eu3:19701` |
-| **QUAN** | HK (InnovPool) | [QUAN.INVminer.innovlab.win.hk.2.3.0.1.json](QUAN/QUAN.INVminer.innovlab.win.hk.2.3.0.1.json) | `fast-hk1:23543` → `fast-hk2:23543` → `hk:23543` |
-| **QUAN** | EU (InnovPool) | [QUAN.INVminer.innovlab.win.eu.2.3.0.1.json](QUAN/QUAN.INVminer.innovlab.win.eu.2.3.0.1.json) | `fast1-ru:23543` → `fast2-ru:23543` → `eu3:23543` |
-| **QUAN** | Kryptex | [QUAN.INVminer.kryptex.win.2.3.0.1.json](QUAN/QUAN.INVminer.kryptex.win.2.3.0.1.json) | `qtc.kryptex.network:8049` → `qtc-hk` → `qtc-eu` |
+| **MCA** | HK (InnovPool) | [MCA.INVminer.innovlab.win.hk.2.3.0.2.json](MCA/MCA.INVminer.innovlab.win.hk.2.3.0.2.json) | `fast-hk1:23943` → `fast-hk2:23943` → `hk:23943` → `hk2:23943` |
+| **MCA** | EU (InnovPool) | [MCA.INVminer.innovlab.win.eu.2.3.0.2.json](MCA/MCA.INVminer.innovlab.win.eu.2.3.0.2.json) | `fast1-ru:23943` → `fast2-ru:23943` → `eu3:23943` → `global:23943` |
+| **NOID** | HK (InnovPool) | [NOID.INVminer.innovlab.win.hk.2.3.0.2.json](NOID/NOID.INVminer.innovlab.win.hk.2.3.0.2.json) | `fast-hk1:23843` → `fast-hk2:23843` → `hk:23843` → `hk2:23843` |
+| **NOID** | EU (InnovPool) | [NOID.INVminer.innovlab.win.eu.2.3.0.2.json](NOID/NOID.INVminer.innovlab.win.eu.2.3.0.2.json) | `fast1-ru:23843` → `fast2-ru:23843` → `global:23843` |
+| **NEB** | HK (InnovPool) | [NEB.INVminer.innovlab.win.hk.2.3.0.2.json](NEB/NEB.INVminer.innovlab.win.hk.2.3.0.2.json) | `fast-hk1:4370` → `fast-hk2:4370` → `hk:4370` |
+| **NEB** | EU (InnovPool) | [NEB.INVminer.innovlab.win.eu.2.3.0.2.json](NEB/NEB.INVminer.innovlab.win.eu.2.3.0.2.json) | `fast1-ru:4370` → `fast2-ru:4370` → `eu3:4370` → `neb:4370` |
+| **PROX** | HK (InnovPool) | [PROX.INVminer.innovlab.win.hk.2.3.0.2.json](PROX/PROX.INVminer.innovlab.win.hk.2.3.0.2.json) | `fast-hk1:19701` → `fast-hk2:19701` → `hk:19701` |
+| **PROX** | EU (InnovPool) | [PROX.INVminer.innovlab.win.eu.2.3.0.2.json](PROX/PROX.INVminer.innovlab.win.eu.2.3.0.2.json) | `fast1-ru:19701` → `fast2-ru:19701` → `eu3:19701` |
+| **QUAN** | HK (InnovPool) | [QUAN.INVminer.innovlab.win.hk.2.3.0.2.json](QUAN/QUAN.INVminer.innovlab.win.hk.2.3.0.2.json) | `fast-hk1:23543` → `fast-hk2:23543` → `hk:23543` |
+| **QUAN** | EU (InnovPool) | [QUAN.INVminer.innovlab.win.eu.2.3.0.2.json](QUAN/QUAN.INVminer.innovlab.win.eu.2.3.0.2.json) | `fast1-ru:23543` → `fast2-ru:23543` → `eu3:23543` |
+| **QUAN** | Kryptex | [QUAN.INVminer.kryptex.win.2.3.0.2.json](QUAN/QUAN.INVminer.kryptex.win.2.3.0.2.json) | `qtc.kryptex.network:8049` → `qtc-hk` → `qtc-eu` |
 
 ## Usage with RigeOS Win Client
 
 1. Install and open **[RigeOS Win Client](https://github.com/getrigeos/rigeos-win-client/releases/latest)**.
 2. Copy the entire content of your coin & region JSON file above.
 3. In RigeOS Win Client, go to **Flight Sheets → Import flight sheet → Paste clipboard**, bind your wallet, and click **Import**.
-4. Select the sheet and click **Apply to this rig** (the client automatically downloads and verifies `INVminer-rigeos-win-2.3.0.1.zip`).
+4. Select the sheet and click **Apply to this rig** (the client automatically downloads and verifies `INVminer-rigeos-win-2.3.0.2.zip`).
 
 For HiveOS / Linux rigs, see [hiveos-flysheet](../hiveos-flysheet/README.md).
 
@@ -38,7 +38,7 @@ For HiveOS / Linux rigs, see [hiveos-flysheet](../hiveos-flysheet/README.md).
 
 ## 中文说明（需配合 RigeOS Win Client 使用）
 
-> **重要提示**：本目录下的 Windows 飞行表需配合 **[RigeOS Win Client](https://github.com/getrigeos/rigeos-win-client/releases/latest)**（`v0.1.39+`，最新版 `v0.1.57`）使用。飞行表中的 `install_url` 指向 [getrigeos/INVminer-rigeos-win-release](https://github.com/getrigeos/INVminer-rigeos-win-release/releases/tag/v2.3.0.1) 封装包（官方 Windows 二进制原样不改）。
+> **重要提示**：本目录下的 Windows 飞行表需配合 **[RigeOS Win Client](https://github.com/getrigeos/rigeos-win-client/releases/latest)**（`v0.1.39+`，最新版 `v0.1.57`）使用。飞行表中的 `install_url` 指向 [getrigeos/INVminer-rigeos-win-release](https://github.com/getrigeos/INVminer-rigeos-win-release/releases/tag/v2.3.0.2) 封装包（官方 Windows 二进制原样不改）。
 >
 > - **下载 RigeOS Win Client**：<https://github.com/getrigeos/rigeos-win-client/releases/latest>
 > - **安装包直链（`.exe`）**：<https://github.com/getrigeos/rigeos-win-client/releases/download/rigeosclient-v0.1.57/RigeOS-Win-Client-Setup-0.1.57.exe>
@@ -51,23 +51,23 @@ For HiveOS / Linux rigs, see [hiveos-flysheet](../hiveos-flysheet/README.md).
 
 | 币种 | 区域 / 矿池 | 飞行表文件 | 有序 TLS 矿池列表（`fast` 在前 → 高防兜底） |
 | --- | --- | --- | --- |
-| **MCA** | HK（InnovPool） | [MCA.INVminer.innovlab.win.hk.2.3.0.1.json](MCA/MCA.INVminer.innovlab.win.hk.2.3.0.1.json) | `fast-hk1:23943` → `fast-hk2:23943` → `hk:23943` → `hk2:23943` |
-| **MCA** | EU（InnovPool） | [MCA.INVminer.innovlab.win.eu.2.3.0.1.json](MCA/MCA.INVminer.innovlab.win.eu.2.3.0.1.json) | `fast1-ru:23943` → `fast2-ru:23943` → `eu3:23943` → `global:23943` |
-| **NOID** | HK（InnovPool） | [NOID.INVminer.innovlab.win.hk.2.3.0.1.json](NOID/NOID.INVminer.innovlab.win.hk.2.3.0.1.json) | `fast-hk1:23843` → `fast-hk2:23843` → `hk:23843` → `hk2:23843` |
-| **NOID** | EU（InnovPool） | [NOID.INVminer.innovlab.win.eu.2.3.0.1.json](NOID/NOID.INVminer.innovlab.win.eu.2.3.0.1.json) | `fast1-ru:23843` → `fast2-ru:23843` → `global:23843` |
-| **NEB** | HK（InnovPool） | [NEB.INVminer.innovlab.win.hk.2.3.0.1.json](NEB/NEB.INVminer.innovlab.win.hk.2.3.0.1.json) | `fast-hk1:4370` → `fast-hk2:4370` → `hk:4370` |
-| **NEB** | EU（InnovPool） | [NEB.INVminer.innovlab.win.eu.2.3.0.1.json](NEB/NEB.INVminer.innovlab.win.eu.2.3.0.1.json) | `fast1-ru:4370` → `fast2-ru:4370` → `eu3:4370` → `neb:4370` |
-| **PROX** | HK（InnovPool） | [PROX.INVminer.innovlab.win.hk.2.3.0.1.json](PROX/PROX.INVminer.innovlab.win.hk.2.3.0.1.json) | `fast-hk1:19701` → `fast-hk2:19701` → `hk:19701` |
-| **PROX** | EU（InnovPool） | [PROX.INVminer.innovlab.win.eu.2.3.0.1.json](PROX/PROX.INVminer.innovlab.win.eu.2.3.0.1.json) | `fast1-ru:19701` → `fast2-ru:19701` → `eu3:19701` |
-| **QUAN** | HK（InnovPool） | [QUAN.INVminer.innovlab.win.hk.2.3.0.1.json](QUAN/QUAN.INVminer.innovlab.win.hk.2.3.0.1.json) | `fast-hk1:23543` → `fast-hk2:23543` → `hk:23543` |
-| **QUAN** | EU（InnovPool） | [QUAN.INVminer.innovlab.win.eu.2.3.0.1.json](QUAN/QUAN.INVminer.innovlab.win.eu.2.3.0.1.json) | `fast1-ru:23543` → `fast2-ru:23543` → `eu3:23543` |
-| **QUAN** | Kryptex | [QUAN.INVminer.kryptex.win.2.3.0.1.json](QUAN/QUAN.INVminer.kryptex.win.2.3.0.1.json) | `qtc.kryptex.network:8049` → `qtc-hk` → `qtc-eu` |
+| **MCA** | HK（InnovPool） | [MCA.INVminer.innovlab.win.hk.2.3.0.2.json](MCA/MCA.INVminer.innovlab.win.hk.2.3.0.2.json) | `fast-hk1:23943` → `fast-hk2:23943` → `hk:23943` → `hk2:23943` |
+| **MCA** | EU（InnovPool） | [MCA.INVminer.innovlab.win.eu.2.3.0.2.json](MCA/MCA.INVminer.innovlab.win.eu.2.3.0.2.json) | `fast1-ru:23943` → `fast2-ru:23943` → `eu3:23943` → `global:23943` |
+| **NOID** | HK（InnovPool） | [NOID.INVminer.innovlab.win.hk.2.3.0.2.json](NOID/NOID.INVminer.innovlab.win.hk.2.3.0.2.json) | `fast-hk1:23843` → `fast-hk2:23843` → `hk:23843` → `hk2:23843` |
+| **NOID** | EU（InnovPool） | [NOID.INVminer.innovlab.win.eu.2.3.0.2.json](NOID/NOID.INVminer.innovlab.win.eu.2.3.0.2.json) | `fast1-ru:23843` → `fast2-ru:23843` → `global:23843` |
+| **NEB** | HK（InnovPool） | [NEB.INVminer.innovlab.win.hk.2.3.0.2.json](NEB/NEB.INVminer.innovlab.win.hk.2.3.0.2.json) | `fast-hk1:4370` → `fast-hk2:4370` → `hk:4370` |
+| **NEB** | EU（InnovPool） | [NEB.INVminer.innovlab.win.eu.2.3.0.2.json](NEB/NEB.INVminer.innovlab.win.eu.2.3.0.2.json) | `fast1-ru:4370` → `fast2-ru:4370` → `eu3:4370` → `neb:4370` |
+| **PROX** | HK（InnovPool） | [PROX.INVminer.innovlab.win.hk.2.3.0.2.json](PROX/PROX.INVminer.innovlab.win.hk.2.3.0.2.json) | `fast-hk1:19701` → `fast-hk2:19701` → `hk:19701` |
+| **PROX** | EU（InnovPool） | [PROX.INVminer.innovlab.win.eu.2.3.0.2.json](PROX/PROX.INVminer.innovlab.win.eu.2.3.0.2.json) | `fast1-ru:19701` → `fast2-ru:19701` → `eu3:19701` |
+| **QUAN** | HK（InnovPool） | [QUAN.INVminer.innovlab.win.hk.2.3.0.2.json](QUAN/QUAN.INVminer.innovlab.win.hk.2.3.0.2.json) | `fast-hk1:23543` → `fast-hk2:23543` → `hk:23543` |
+| **QUAN** | EU（InnovPool） | [QUAN.INVminer.innovlab.win.eu.2.3.0.2.json](QUAN/QUAN.INVminer.innovlab.win.eu.2.3.0.2.json) | `fast1-ru:23543` → `fast2-ru:23543` → `eu3:23543` |
+| **QUAN** | Kryptex | [QUAN.INVminer.kryptex.win.2.3.0.2.json](QUAN/QUAN.INVminer.kryptex.win.2.3.0.2.json) | `qtc.kryptex.network:8049` → `qtc-hk` → `qtc-eu` |
 
 ### 配合 RigeOS Win Client 使用步骤
 
 1. 下载并安装 **[RigeOS Win Client](https://github.com/getrigeos/rigeos-win-client/releases/latest)**。
 2. 复制上方对应币种与区域的完整 JSON 内容。
 3. 在 RigeOS Win Client 中进入 **飞行表 → 导入飞行表 → 粘贴剪贴板**，绑定钱包后点 **导入**。
-4. 选中导入的飞行表，点 **应用到本机**（客户端会自动下载并校验 `INVminer-rigeos-win-2.3.0.1.zip` 开挖）。
+4. 选中导入的飞行表，点 **应用到本机**（客户端会自动下载并校验 `INVminer-rigeos-win-2.3.0.2.zip` 开挖）。
 
 HiveOS / Linux 矿机请使用 [hiveos-flysheet](../hiveos-flysheet/README.md)。

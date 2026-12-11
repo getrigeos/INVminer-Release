@@ -1,5 +1,5 @@
 {
-  "name": "NEB.INVminer.innovlab.hiveos.eu.2.3.0.1",
+  "name": "NEB.INVminer.innovlab.hiveos.eu.2.3.0.2",
   "isFavorite": false,
   "items": [
     {
@@ -15,8 +15,8 @@
       "miner_alt": "invminer",
       "miner_config": {
         "miner": "invminer",
-        "software_version": "2.3.0.1",
-        "install_url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.1/invminer-2.3.0.1.tar.gz",
+        "software_version": "2.3.0.2",
+        "install_url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.2/invminer-2.3.0.2.tar.gz",
         "algo": "neb",
         "template": "%WAL%.%WORKER_NAME%",
         "url": "stratum+ssl://fast1-ru.innovpool.com:4370,stratum+ssl://fast2-ru.innovpool.com:4370,stratum+ssl://eu3.innovpool.com:4370,stratum+ssl://neb.innovpool.com:4370",
