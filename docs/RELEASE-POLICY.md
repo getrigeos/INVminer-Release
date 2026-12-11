@@ -28,6 +28,22 @@ Every public INVminer release MUST update and validate both `hiveos-flysheet/` a
 4. **Live pool-portal verification before every release (Owner Policy, 2026-12-10)**: Before publishing any release or updating flight sheets, verify the live published endpoints, ports, and regional order directly against `https://prox.innovlab.cc/`, `https://neb.innovlab.cc/`, `https://quan.innovlab.cc/`, and `https://noid.innovlab.cc/` (never blindly reuse legacy ports/hosts without checking).
 5. **Automated gate**: `python3 scripts/check-flysheets.py --version <version> --check-urls --check-pools` and `bash scripts/check-public-release-repo.sh` must PASS before release completion.
 
+## Mandatory Publisher Signature Release Gate (Owner Policy, 2026-12-12)
+
+Every public INVminer release on `getrigeos/INVminer-Release` MUST carry valid RSA-3072 PKCS1v1.5 SHA-256 detached publisher signatures (`.sig`, 384 bytes each) signed by the trusted publisher key (`invminer-release-2026b.pem`, SPKI SHA-256 `612c43a49ff25ba9ca3dc4e477e32bd76737c84a3e52b971f8677269d3b6c829`) for **all 6 files**:
+
+1. `invminer-<version>.tar.gz.sig`
+2. `invminer-v<version>-linux-x86_64-cuda12.tar.gz.sig`
+3. `invminer-v<version>-linux-x86_64-cuda13.tar.gz.sig`
+4. `invminer-v<version>-windows-x86_64.zip.sig`
+5. `SHA256SUMS.txt.sig`
+6. `RELEASE-MANIFEST.json.sig` (with `signing.detached_signatures_attached: true`, `signing.algorithm: "RSA-3072 PKCS1v1.5 SHA256"`, `signing.spki_sha256`, and `signature_url` on every asset)
+
+**Hard gates (missing or invalid signatures block release and downstream sync)**:
+- Pre-publish (local staging): `python3 scripts/check-release-signatures.py --version <version> --stage-dir <stage_dir>` MUST PASS before `gh release create`.
+- Post-publish (live readback): `python3 scripts/check-release-signatures.py --version <version> --live` (automatically invoked by `scripts/check-flysheets.py --version <version> --check-urls --check-pools`) MUST PASS.
+- Downstream Windows wrapper (`getrigeos/INVminer-rigeos-win-release/sync_latest.py`) MUST verify `SHA256SUMS.txt.sig`, `RELEASE-MANIFEST.json.sig`, and `invminer-v<version>-windows-x86_64.zip.sig` against the trusted SPKI SHA-256 before wrapping or publishing.
+
 ## Default Discord Release Announcement Template (Owner Policy, 2026-12-10)
 
 Every Discord release announcement MUST follow [docs/DISCORD-ANNOUNCEMENT-TEMPLATE.md](DISCORD-ANNOUNCEMENT-TEMPLATE.md) by default:

@@ -178,6 +178,10 @@ def main() -> None:
         for u in sorted(urls_to_check):
             check_http_ok(u)
             print(f"URL_OK {u}")
+        # Owner policy (2026-12-12): live URL gate MUST also enforce publisher detached signatures
+        import subprocess
+        sig_script = Path(__file__).with_name("check-release-signatures.py")
+        subprocess.run([sys.executable, str(sig_script), "--version", version, "--live"], check=True)
 
     if args.check_pools:
         for p in sorted(pools_to_check):
