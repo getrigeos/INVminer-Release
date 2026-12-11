@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "version": "2.3.0.1",
+  "channel": "public",
+  "note_sha256": "eaf3ec75e28fb6303572243bee5cb75a0dfaead534ee16b227b7dc1383ec5c79",
+  "reviewed_by": "release-automation-20261211",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.2.0.57",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**New MCA (Mercatura / MercaHash V2) Engine**: Added full `--coin mca` support across Linux CUDA 12/13, Windows x64, HiveOS, and mmpOS with a zero-static-SMEM sub-block persistent mega-kernel (`18-SHFL` butterfly reduce-scatter, 3-way zero-bank-conflict SMEM swizzle, `MIX32`/`MIX8W`, Zipf L2 hot-pinning `EF_MODE=4`, zero stack/spill across all 13 entries), pure hardware-attribute auto-tuning (zero GPU model hardcoding), fail-open `AutoTuneKey` disk cache (`--mca-retune`, `--mca-no-tune-cache`, `--mca-tune-state-dir`), and solid-LZMA fatbin packing.",
+      "evidence": [
+        "commit:e181e501",
+        "commit:a248d950",
+        "commit:a3e79c8b",
+        "commit:39dea3f8",
+        "commit:c75b4623",
+        "5.39.222.224:rtx4090_mca=24.717KH/s_18/18_accepted",
+        "40hx:cmp40hx_mca=5.675KH/s_cached_innovpool0pct_ariabrain2pct",
+        "60402:win_rtx3070ti_mca_cached_18/18_accepted"
+      ]
+    },
+    {
+      "text": "**NOID Round-2 / Round-3 / Round-4 All-GPU Optimization (+6.6% to +12.0% vs v2.2.0.57)**: Added bit-sliced GF(2^8) MDS, SM120 SHF compaction & `FULL_OVL_MDS`, SM89/SM86 `SEQ_FULL r72` (28 warps/SM, `t=896`, `IM48_OPT=7`), SM75 inline `clmul` `eo_imad_v2`, and zero-bubble double-buffered async CUDA pipelining.",
+      "evidence": [
+        "commit:c654e603",
+        "commit:524cf9a5",
+        "commit:88043a25",
+        "ab_vs_v22057:cmp30hx=+12.0%,rtx4060=+9.7%,rtx3070ti_win=+8.9%,rtx5060=+8.8%,rtx5070=+8.7%,cmp40hx=+8.4%,rtx4070ti=+8.0%,rtx5070ti=+7.6%,rtx4090=+6.6%"
+      ]
+    },
+    {
+      "text": "**NEB 1.1.0 Multi-Regime Zero-Cliff Engine & Windows 999 Fix**: Eliminated both high-density (`H31993`) and mid-density (`H32696`) Kepler routing cliffs across Turing/Ampere/Ada/Blackwell, added L2-resident compacted singleton table + biased HMMA + native FP16x2 `HFMA2` (+53% to +90% on 2-slot dense combined fallback), fixed the Windows sparse double-fold 999 error, added timed exponential backoff + local self-heal + cancellable prepare + 2.5 s late-share grace, and preserved 6GB CMP 30HX `ev=0` warm TESS reuse.",
+      "evidence": [
+        "commit:7175cbb2",
+        "commit:23d68438",
+        "commit:854d5c92",
+        "commit:d66db194",
+        "commit:544f0fc0",
+        "ab_vs_v22057_dense:rtx4090=24.72->47.01MH/s(+90.2%),cmp40hx=2.73->4.17MH/s(+53.0%),cmp30hx=0.348->0.369MH/s(+6.0%)",
+        "60402:win_rtx3070ti_own_sparse_2048_passed"
+      ]
+    },
+    {
+      "text": "**Full 5-Coin Signed Fee Plane, `pool.control v1` & Dual-Domain (`innovpool.com` / `innovlab.cc`)**: Unified all 5 coins (`MCA`, `NOID`, `NEB`, `PROX`, `QUAN`) onto the root-signed fee policy plane (0% on InnovPool / InnovLab TLS & relays; 2% on external pools), added Ed25519-signed `pool.control v1` remote recovery (`--pool-control=all|engine|notice|off`), and applied cross-coin S1/S2 stability, device-scoped recovery, and security hardening.",
+      "evidence": [
+        "commit:f1f3b4c9",
+        "commit:b449ac2b",
+        "commit:b582403f",
+        "console:8/8_in_sync_PROX3_QUAN3_NEB2_MCA1_NOID1",
+        "40hx:5coin_innovpool_innovlab_0pct_and_external_2pct_passed"
+      ]
+    },
+    {
+      "text": "**23%\u201334% Smaller Release Archives vs. v2.2.0.57**: Switched HiveOS `cuda13/invminer` to the thin CUDA 13 NEB executable (auto-forwarding non-NEB coins to `../invminer`), solid-LZMA packed all MCA fatbins and 24 QUAN opposite cubins, bringing HiveOS down from `48.3 MiB` (`v2.2.0.57`) / `40.3 MiB` (`v2.2.0.58`) to **`33.3 MiB`** even with MCA and NOID Round-4 added (`GLIBC <= 2.30` for CUDA 12, `GLIBC <= 2.34` for CUDA 13).",
+      "evidence": [
+        "commit:dafff1df",
+        "commit:39dea3f8",
+        "commit:8b03f6df",
+        "nl4090:hiveos=33.26MiB(-31.1%),cuda12=24.78MiB(-33.8%,glibc<=2.30),cuda13=21.75MiB(-23.1%,glibc<=2.34),win=20.26MiB(-32.2%)"
+      ]
+    }
+  ]
+}

@@ -2,8 +2,8 @@
 """Release gate for hiveos-flysheet/ and rigeos-win-flysheet/ in getrigeos/INVminer-Release.
 
 Enforces owner policy (2026-12-09):
-1. Both hiveos-flysheet/ and rigeos-win-flysheet/ must exist and contain all 4 coins
-   (PROX, NEB, QUAN, NOID) with separate HK and EU sheets for InnovLab Pool.
+1. Both hiveos-flysheet/ and rigeos-win-flysheet/ must exist and contain all 5 coins
+   (PROX, NEB, QUAN, NOID, MCA) with separate HK and EU sheets for InnovLab/InnovPool.
 2. All sheets must share one consistent latest version, matching filename, `name`,
    `software_version`, and `install_url`.
 3. Every InnovLab sheet with `fast-*` endpoints (PROX, NEB, QUAN) must place ALL `fast-*`
@@ -24,8 +24,8 @@ import sys
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-COINS = ("PROX", "NEB", "QUAN", "NOID")
-FAST_COINS = ("PROX", "NEB", "QUAN", "NOID")
+COINS = ("PROX", "NEB", "QUAN", "NOID", "MCA")
+FAST_COINS = ("PROX", "NEB", "QUAN", "NOID", "MCA")
 REGIONS = ("hk", "eu")
 
 HK_HOST_RE = re.compile(r"^(?:fast-hk\d+|hk\d*)\.(?:innovpool\.com|innovlab\.cc)$")
