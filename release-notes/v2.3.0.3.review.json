@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "version": "2.3.0.3",
+  "channel": "public",
+  "note_sha256": "1b4d91ce591c1dc78ab79ed82d08918ef46ae5b988c828b24451b78715363595",
+  "reviewed_by": "release-automation-20261212",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.2",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**NEB 1.1.0 Large-VRAM / Blackwell Adaptive Engine & Ultra-Low CPU (<5%)**: Added VRAM-adaptive `triple0 + SplitRun` stacking with density-sorted disjoint slot ordering and SM 12.0 zero-spill 4-block/SM (`OCC4`) zero-shuffle DP4A kernels, boosting 24 GB–96 GB Blackwell GPUs (measured on RTX PRO 5000 72 GB at 300 W) by **+25% to +30%** on Normal blocks (`1,142–1,245 MH/s`), **+12% to +14%** on Mid-density blocks (`344–351 MH/s`), and **+26% to +35%** on Hard high-density blocks (`191–207 MH/s`) while keeping steady host CPU usage at **2.1%–4.3%**.",
+      "evidence": [
+        "commit:e7554265",
+        "commit:d49665d2",
+        "pro5000:H32708_1142-1245MHs_cpu2.1-2.5pct_128of128",
+        "pro5000:H32696_344-351.4MHs_cpu2.2-2.4pct_99of99",
+        "pro5000:H31993_191-207MHs_cpu4.3pct_204of204",
+        "pro5000:live_innovpool_ssl_4blocks_19of19_0rej"
+      ]
+    },
+    {
+      "text": "**NEB 1.1.0 All-GPU & Windows Driver-API Overhaul**: Rolled out 24-bit rolled extranonce, 2-slot async double-buffered pipelines, zero-stack L0-resident high/mid-density kernels, adaptive `k0_dense` auto-tuning, and TESS-filtered Kepler hybrid + 32-rank lookup chunking in the Windows driver-API backend (measured on Windows RTX 3070 Ti: **+123.5%** on Hard blocks, **+21.9%** on Mid blocks, **+13.0%** on Normal blocks vs. v2.3.0.2).",
+      "evidence": [
+        "commit:2ee9f0de",
+        "commit:d54cbcd6",
+        "commit:d0da5d3a",
+        "commit:beee110a",
+        "commit:36942275",
+        "commit:ffcdacb0",
+        "win-60402:rtx3070ti_H31993_+123.5pct_H32696_+21.9pct_H32708_+13.0pct_5coin_selftest_pass"
+      ]
+    },
+    {
+      "text": "**Native Volta (`sm_70` / Tesla V100 / Titan V) Support Across NEB, MCA, NOID & PROX**: Added native `sm_70` SASS kernels and architecture-driven tuning across all major coins, including 512B-coalesced SMC + 2-lane rematerialization on MCA (**+57.0%** on V100-SXM2-32GB to `15.83 KH/s` @ 238 W), plus MCA Turing/Ada/Blackwell PTX `shf.l.wrap` & bind store-interleave refinements (**+3.4%** CMP 50HX to `9.84 KH/s`, **+2.6%** CMP 40HX to `6.09 KH/s`, RTX 4070 `12.28 KH/s`, RTX 5080 `21.45 KH/s`).",
+      "evidence": [
+        "commit:4c2cd0fa",
+        "commit:cd9ac06b",
+        "commit:63586248",
+        "v100-32gb:mca_15.83KHs_+57.0pct_ssl_83of83_0rej",
+        "50hx:mca_9.84KHs_+3.4pct",
+        "40hx:mca_6.09KHs_+2.6pct"
+      ]
+    },
+    {
+      "text": "**Signed Fee, TLS Verification & Tamper Consistency Hardening**: Fixed QUAN and MCA signed-fee window execution, enabled full TLS 1.2/1.3 handshake signature verification on user pool connections, enforced SPKI certificate pinning on fee connections, anchored fee cycles to wall-clock time across restarts, unified 5-coin fail-open policy, and aligned tamper handling across all five coins.",
+      "evidence": [
+        "commit:697b7d30",
+        "commit:320c4c85",
+        "commit:797e873e",
+        "commit:9ec84d38",
+        "unit_tests:signed_fee_tls_spki_wallclock_tamper_pass"
+      ]
+    },
+    {
+      "text": "**5-Coin Stability, Efficiency & Diskless Rig Fixes**: Fixed NOID primary-pool recovery from dead backups and stale-batch cancellation on job switches, removed the cross-GPU global open-lock stall in QUAN/MCA, reduced share-submission wake latency across QUAN/MCA/NOID, restored overclock settings prior to `pool.control v1` restarts, fixed SIGHUP handling, made logs non-blocking with UTF-8 preservation, reaped NEB probe child processes, eliminated `/tmp` writes in HiveOS/mmpOS stats scripts (with `jq`-free mmpOS fallback), and fixed HiveOS Extra Config duplicate-flag handling.",
+      "evidence": [
+        "commit:320c4c85",
+        "commit:d383552c",
+        "commit:6197c160",
+        "commit:01a48473",
+        "commit:14c18ad1",
+        "commit:ff0b7623",
+        "unit_tests_and_live_qual:5coin_stability_diskless_pass"
+      ]
+    }
+  ]
+}

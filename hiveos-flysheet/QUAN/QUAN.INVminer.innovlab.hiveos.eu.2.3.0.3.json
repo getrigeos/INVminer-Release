@@ -1,5 +1,5 @@
 {
-  "name": "QUAN.INVminer.innovlab.hiveos.eu.2.3.0.2",
+  "name": "QUAN.INVminer.innovlab.hiveos.eu.2.3.0.3",
   "isFavorite": false,
   "items": [
     {
@@ -14,8 +14,8 @@
       "miner_alt": "invminer",
       "miner_config": {
         "miner": "invminer",
-        "software_version": "2.3.0.2",
-        "install_url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.2/invminer-2.3.0.2.tar.gz",
+        "software_version": "2.3.0.3",
+        "install_url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.3/invminer-2.3.0.3.tar.gz",
         "algo": "quan",
         "template": "%WAL%.%WORKER_NAME%",
         "url": "stratum+ssl://fast1-ru.innovpool.com:23543,stratum+ssl://fast2-ru.innovpool.com:23543,stratum+ssl://eu3.innovpool.com:23543",
