@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "version": "2.3.0.4",
+  "channel": "public",
+  "note_sha256": "08f0ac20471eae23134c6fea07ec43311f6a944372827b8ebac65e0f874fa4c4",
+  "reviewed_by": "release-automation-20261213",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.3",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**MCA (MercaHash V2) All-GPU Microarchitecture Breakthrough (`CANDIDATE_REVISION = 6`)**: Eliminated L0 instruction-cache thrashing on power-limited Turing GPUs with coalesced 512B/256B `fill_cp`, `#pragma unroll 1` loops, `.cs` streaming checkpoint loads, and `HIDE_LAT` precompute (**CMP 40HX 125W** `6.76 → 7.42 KH/s` **+9.8%**, **CMP 40HX 110W** `6.04 → 6.58 KH/s` **+8.9%**, **CMP 50HX 160W** `9.77 → 10.30 KH/s` **+5.4%** steady `10.85 KH/s`, **CMP 30HX** `5.75 → 6.05 KH/s` **+5.1%**); introduced zero-shuffle `MIX12` (12 hashes/warp) and `w6_s2` 12-lane parallel rematerialization on Ada/Blackwell (**RTX 4090** `21.28 → 22.15 KH/s` **+4.1%** steady `22.31 KH/s`, **RTX 5060** `9.60 → 9.88 KH/s` **+2.9%**, **RTX 5070 Ti** `19.86 → 20.15 KH/s` **+1.5%**, **RTX 4070 Ti** `12.53 → 12.68 KH/s` **+1.2%**, **RTX 4070** `12.26 → 12.39 KH/s` **+1.1%**) while keeping 0-spill/0-stack across all 7 architectures (`sm_70..sm_120`) and zero regression on RTX 5070 / RTX PRO 5000 72 GB.",
+      "evidence": [
+        "commit:a9053c9e",
+        "official_abba_13gpus:40hx125w_+9.78pct_40hx110w_+8.92pct_50hx_+5.40pct_30hx_+5.11pct_4090_+4.07pct_5060_+2.90pct_5070ti_+1.48pct_4070ti_+1.15pct_4070_+1.13pct",
+        "fatbin_7arch_189kernels:STACK_0_LOCAL_0_sha256_2644ed8c",
+        "live_ssl_innovpool:50hx_72acc_40hx_55acc_4090_154acc"
+      ]
+    },
+    {
+      "text": "**NEB 1.1.0 Normal & Hard-Block GPU Engine + AVX2 CPU Verification Overhaul**: Upgraded normal-block SM 7.5 queues, group reduction, header hashing, and model probe reuse (**CMP 50HX** default steady `304.96 → 309.19 MH/s` **+1.4%**, job-switch `304.76 → 309.72 MH/s` **+1.6%**, first-76s effective incl. prepare `294.53 → 304.24 MH/s` **+3.3%**, model prepare `2,657 → 1,381 ms` **-48.0%**); optimized hard-block column packing, weight loads, and digest merging (**+3.1% to +8.2%** across 14 GPUs: **CMP 40HX +8.2%**, **CMP 50HX +6.0%**, **RTX 4070 Ti +3.5%**, **RTX 4060 +3.4%**, **RTX 5070 +3.3%**, **RTX 5060 +3.2%**, **RTX 4070 SUPER +3.2%–3.5%**, **RTX 4090 +3.1%**, **RTX 5070 Ti +3.1%**); added runtime-dispatched AVX2 `KEP1` CPU convolution/pooling/gradient verification cutting dual-slot CPU check time from `1,160.2 → 306.8 µs` (**-73.6%**); and fixed short-batch count consistency and unnecessary VRAM allocations on configurations 53, 55, 57, and 58.",
+      "evidence": [
+        "commit:61ac4c90",
+        "commit:d372175a",
+        "test_kep1_conv:all_avx2_and_scalar_checks_pass",
+        "neb_50hx_live_ssl:386-388MHs_16of16_0pct_fee",
+        "win_rtx3070ti:neb_drv_2048_nonces_selftest_pass"
+      ]
+    },
+    {
+      "text": "**NOID Turing (`sm_75`) Kernel Speedup**: Deployed improved persistent `eo_imad_hi65_v2` SASS scheduling for Turing GPUs delivering **+3.5% to +3.9%** verified live-pool ABBA hashrate gains on CMP 30HX / 40HX / 50HX.",
+      "evidence": [
+        "commit:755c1102",
+        "40hx_50hx_noid_selftest_and_live_ssl_share_ack_pass"
+      ]
+    },
+    {
+      "text": "**PROX Multi-Architecture Kernel & Scheduler Updates**: Integrated updated `sm_75` and `sm_120` optimized cubins with updated GPU launch geometry and fixed SM 8.6 instruction scheduling & operand handling.",
+      "evidence": [
+        "commit:61ac4c90",
+        "commit:d372175a",
+        "test_proxima_sm86_schedule:3_tests_ok",
+        "40hx_50hx_win3070ti:prox_selftest_pass"
+      ]
+    }
+  ]
+}
