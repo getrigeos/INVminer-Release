@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "version": "2.3.0.5",
+  "channel": "public",
+  "note_sha256": "68de8f9645157ac8729622448c9905e5d75466b44a2747bac7ee43ae4035e956",
+  "reviewed_by": "release-automation-20261214",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.4",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**NOID Live-Pool Multi-SM Full Occupancy Fix (`pool.rs`)**: Fixed an adaptive-batching truncation that capped GPUs with more than 32 SMs below full wave occupancy during live pool mining by scaling persistent `nonces_per_thread` across full GPU waves (emergency override `INVMINER_NOID_DISABLE_ADAPTIVE_BATCH=1`). Verified live InnovPool TLS gains over v2.3.0.4: **RTX 5070 Ti** `61.27 \u2192 123.79 MH/s` (**+102.0%**), **RTX 4070 Ti** `61.27 \u2192 107.75 MH/s` (**+75.9%**), **CMP 50HX** `12.85 \u2192 20.02 MH/s` (**+55.8%**), and **RTX 5070** `61.77 \u2192 88.12 MH/s` (**+42.7%**), lifting a 5-GPU Ada/Blackwell rig from `281.87` to **`417.40 MH/s`** (**+48.1%**).",
+      "evidence": [
+        "commit:e86945fa",
+        "uminer_parano1d_unit_tests:109_passed_0_failed",
+        "live_ssl_6gpu_innovpool:5070ti_123.79_4070ti_107.75_50hx_20.02_5070_88.12_5gpu_417.40"
+      ]
+    },
+    {
+      "text": "**NEB 1.1.0 Blackwell (`sm_120`) Mid-Density Optimization & Windows Driver-API Candidate-Buffer Fix**: Added SM 12.0 Pipe-B linear `imad_iadd_u32` / `fma_iadd_rr` scheduling, L2-aware `QFLUSH=32` warp-frame sub-chunk alignment, `split_cfg=15` early-exit alignment, and per-device attribute caching (`RTX 5070 Ti` mid-density `236.6 \u2192 248\u2013252 MH/s`, `RTX 5060` `103.2 \u2192 113.8 MH/s`, `RTX 5070` `174.0 \u2192 181.9\u2013190.9 MH/s`, `RTX 4070 Ti` `207.1 \u2192 216.1 MH/s`, `RTX 4060` `82.5 \u2192 90.6 MH/s` with zero regression on normal and high-density blocks); fixed Windows Driver-API `drv_cs_enqueue_dense` `fc_cap` candidate overflow on mid-density blocks by dynamically bounding sub-chunks to 65% of buffer capacity.",
+      "evidence": [
+        "commit:e9f80f26",
+        "commit:926ec48b",
+        "invminer_neb_unit_tests:57_passed_0_failed",
+        "neb_5gpu_3regime_normal_mid_high_verified",
+        "win_rtx3070ti:neb_drv_2048_nonces_selftest_pass"
+      ]
+    },
+    {
+      "text": "**NEB 1.1.0 Cold-Table Build, Turing Split Classifier & AVX2 CPU Verification Upgrades**: Aligned cold TESS triple tables and FC panels across Turing, Ada, and Blackwell, added direct sparse triple slot reservation and tagged-sum Turing split classification, vectorized KEP1 dense rows and pooling tails on AVX2, and added cross-ticket reuse for CPU-verified zero-error KEP1 samples and overlapping GPU probes.",
+      "evidence": [
+        "commit:47373b73",
+        "neb_pow_unit_tests:14_passed_0_failed",
+        "cpp_gates:test_kep1_conv_fc_fold_split_ranks_gpu_profile_all_pass"
+      ]
+    }
+  ]
+}
