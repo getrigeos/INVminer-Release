@@ -1,5 +1,5 @@
 {
-  "name": "NEB.INVminer.innovlab.win.eu.2.3.0.5",
+  "name": "NEB.INVminer.innovlab.win.eu.2.3.0.6",
   "coin": "NEB",
   "items": [
     {
@@ -12,14 +12,16 @@
       ],
       "miner_config": {
         "miner": "INVminer",
-        "software_version": "2.3.0.5",
-        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.5/INVminer-rigeos-win-2.3.0.5.zip",
+        "software_version": "2.3.0.6",
+        "install_url": "https://github.com/getrigeos/INVminer-rigeos-win-release/releases/download/v2.3.0.6/INVminer-rigeos-win-2.3.0.6.zip",
         "cuda": true,
         "cpu": false,
         "opencl": false,
+        "algo": "neb",
         "template": "%WAL%.%WORKER_NAME%",
         "url": "stratum+ssl://fast1-ru.innovpool.com:4370",
-        "pass": "x"
+        "pass": "x",
+        "user_config": "--coin neb --pool-failover-mode primary"
       }
     }
   ]

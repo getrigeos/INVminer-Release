@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "version": "2.3.0.6",
+  "channel": "public",
+  "note_sha256": "b656bfadedec1d91417a8b3f706c28848e3d6c8e06b1e3ce9860257ab2a5849f",
+  "reviewed_by": "release-automation-20261216",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.5",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**NEB 1.1.0 Sparse `conv_ov` CSR & `lo4/hi4` FC Split for Mid/Heavy-Density Blocks (Linux CUDA 12 / 13 / HiveOS)**: Added a zero-static-SMEM sparse CSR post-convolution patch (`INVMINER_NEB_DENSE_OV_S16`, automatically enabled per device on `sm_80+` GPUs with `>= 16 MiB` L2 cache) plus sparsest-FC-rank slot-4/5 swapping and `lo4/hi4` single-DP4A splitting (`INVMINER_NEB_FC_LO4_SPLIT`) with hoisted clamp loops and zero-shuffle `LDG.128` singleton accumulation.",
+      "evidence": [
+        "commit:c44ec3a2",
+        "cuobjdump_sm120_sm89_sm75:36_of_36_reg_le_64_stack_0_local_0",
+        "neb_pow_unit_tests:14_passed_0_failed",
+        "invminer_neb_unit_tests:57_passed_0_failed"
+      ]
+    },
+    {
+      "text": "**NEB 1.1.0 Blackwell (`sm_120`) Pipe-A/Pipe-B Microarchitecture & 1024-Thread P1 Upgrade (Linux CUDA 12 / 13 / HiveOS)**: Balanced `PRMT/LOP3` against `IMAD` in convolution and `lo4` FC paths, cached salt and offset tables in shared memory, switched P1 addressing to `IADD3 + LEA` with a dynamic-SMEM 1024-thread `k<=6` P1 kernel (`INVMINER_NEB_SM120_P1_1024`), and tuned SM 12.0 candidate buffering to 16 MiB. Verified over v2.3.0.5 on identical 3-regime benchmarks: **RTX 5070 Ti** `H32696` mid `246.96 -> 258.82 MH/s` (**+4.8%**), `H31993` heavy `172.16 -> 177.20 MH/s` (**+2.9%**); **RTX 5070** mid `178.00 -> 191.61 MH/s` (**+7.7%**), heavy `123.42 -> 128.53 MH/s` (**+4.1%**); **RTX 5060** mid `108.73 -> 116.75 MH/s` (**+7.4%**), heavy `75.08 -> 78.05 MH/s` (**+4.0%**); **RTX 4060** heavy `58.66 -> 63.62 MH/s` (**+8.5%**); **RTX 4070 Ti** heavy tuner `152.93 -> 164.50 MH/s` (**+7.6%**).",
+      "evidence": [
+        "commit:c44ec3a2",
+        "60003_5gpu_clean_head_to_head:5070ti_258.82_177.20_5070_191.61_128.53_5060_116.75_78.05_4070ti_164.50_4060_63.62",
+        "live_ssl_innovpool_4370:5070ti_1265.60_mhs_accepted"
+      ]
+    },
+    {
+      "text": "**Turing / Volta Compact Kernel Guard & Explicit Windows Flight-Sheet Alignment**: Kept `sm_70`/`sm_75` dense assembly compact and zero-regression (`CMP 50HX` `H32696` `93.02 -> 94.04 MH/s`, `H32708` normal `316.19 -> 315.79 MH/s`), aligned all 5-coin Windows flight sheets with explicit `algo` and `user_config` fields (dropping unsupported `--pool-failover-mode` on MCA/QUAN), and shipped Windows x64 v2.3.0.6 with full 5-coin self-test parity.",
+      "evidence": [
+        "commit:c44ec3a2",
+        "cmp50hx_turing_regression_gate:h32696_94.04_h32708_315.79_selftest_pass",
+        "win_rtx3070ti_v2306:5coin_selftest_pass"
+      ]
+    }
+  ]
+}
