@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "version": "2.3.0.7",
+  "channel": "public",
+  "note_sha256": "c8adcc1494b6a9f9cd874fda4c365fa76eaa9ed9ff65cf97ac0aafe2d8c6f40a",
+  "reviewed_by": "release-automation-20261216",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.6",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**Clean GPU VRAM Release on `miner stop` Across All 5 Coins (MCA / NEB / PROX / QUAN / NOID)**: Fixed unconditional `SIGHUP` ignore (`SIG_IGN`) across `invminer`, `proxima`, `noid`, `neb`, and `gpu-oc` so INVminer follows standard POSIX semantics (preserving `SIG_IGN` only when genuinely inherited from `nohup`, while exiting cleanly on `SIGHUP` whenever inherited as `SIG_DFL` under HiveOS, mmpOS, RaveOS, or `screen`/`tmux`), exported `INVMINER_EXIT_ON_SIGHUP=1` in `mmp-launch.sh` and `hiveos-neb/h-run.sh` (with `exec`), made **MCA** startup AutoTune (`McaGpu::open` / `measure_candidate`) and all TCP/TLS pool dials cooperatively cancellable within 100 ms, tightened the hard-shutdown backstop from 30 s to 6 s, and added Linux `PR_SET_PDEATHSIG(SIGKILL)` to NEB isolated GPU probe children. Verified on CMP 50HX across MCA (active mining, mid-AutoTune, unreachable-pool connect, and `screen -X quit`), NEB, PROX, QUAN, and NOID: 100% of GPU VRAM returns to `0 MiB` within 1\u20133 s without rebooting the rig.",
+      "evidence": [
+        "commit:da6b7445",
+        "cmp50hx_live_stop_9_scenarios:mca_neb_prox_quan_noid_0mib_le_3s_and_nohup_preserved",
+        "unit_tests:uminer_core_28_uminer_mca_39_2_uminer_proxima_14_pass"
+      ]
+    },
+    {
+      "text": "**Proxima (`PROX`) Multi-Architecture `z15` Kernel Optimization & Host Fixes (Blackwell / Ada / Ampere / Turing / Volta)**: Upgraded SM 12.0, SM 8.9, and SM 8.6 LNS schedulers with exact 2-entry LRU (`REUSE_SPAN=32`) register coloring, silicon-measured FP64 `CLMAD` cooldowns, and `scarce_pipe` / dynamic pipe-balance lookahead; fixed `PRMT` operand order in `gen_sm89_z15.py`; shipped zero-size-bloat upgraded `z15` kernels across **Ampere (`sm_86`)** (`RTX 3070 Ti` `+0.70%` `_fast` / `+1.89%` `_full`), **Ada (`sm_89`)** (`RTX 4070 Ti` `+0.24%`, `RTX 4060` `+0.21%`), **Blackwell (`sm_120`)** (`RTX 5070 Ti` `+0.25%` `_fast` / `+0.31%` `_full`, `RTX 5070` `+0.17%`), and **Turing (`sm_75` DP4A)** (`CMP 50HX` `+1.76%` `_full`, `CMP 40HX` `+2.35%` `_full`, `_fast` parity); fixed a silent trailing-nonce truncation bug in `SM70_F9` (`block: 640 -> 512`) and aligned startup calibration directly to mainnet 504B `zero15`.",
+      "evidence": [
+        "commit:82a98a77",
+        "abba_silicon_verified:3070ti_0.70_1.89_4070ti_0.24_4060_0.21_5070ti_0.25_0.31_5070_0.17_50hx_1.76_40hx_2.35",
+        "nvdisasm_hex_0_errors_and_provenance_21_cubin_sha256_pass",
+        "win_rtx3070ti_v2307:5coin_selftest_pass"
+      ]
+    }
+  ]
+}
