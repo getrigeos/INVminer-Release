@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "2.3.0.7",
   "channel": "public",
-  "note_sha256": "c8adcc1494b6a9f9cd874fda4c365fa76eaa9ed9ff65cf97ac0aafe2d8c6f40a",
+  "note_sha256": "474aed5c617527e039fe2856e9813cd624b09edcb1e279a43323c07e9ec941be",
   "reviewed_by": "release-automation-20261216",
   "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.6",
   "checks": {

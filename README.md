@@ -5,6 +5,7 @@ Public unified NVIDIA miner for **NEB (1.1.0)**, **MCA (MercaHash V2)**, **NOID*
 - **Current Release**: [v2.3.0.7](https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.7)
 - **Developer Fee**: **0%** on InnovPool / InnovLab (`*.innovpool.com` / `*.innovlab.cc`, TLS) for all 5 coins; **2%** on external pools via embedded signed fee policies.
 - **Platforms**: HiveOS / mmpOS (`invminer-2.3.0.7.tar.gz`), Linux x86_64 CUDA 12 / CUDA 13, and Windows x64 (`invminer-v2.3.0.7-windows-x86_64.zip`).
+- **Support & Community (Discord)**: <https://discord.gg/NDVsmSJ72X>
 
 ## Flight Sheets (HK & EU Separated · `fast` First → DDoS-Protected Fallback)
 
@@ -41,6 +42,7 @@ Public unified NVIDIA miner for **NEB (1.1.0)**, **MCA (MercaHash V2)**, **NOID*
 统一版 NVIDIA 矿工，支持 **NEB（1.1.0）**、**MCA（MercaHash V2）**、**NOID**、**PROX（Proxima upgrade-6）** 与 **QUAN**。
 
 - **当前版本**：[v2.3.0.7](https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.7)
+- **社区支持与反馈（Discord）**：<https://discord.gg/NDVsmSJ72X>
 - **抽水策略**：连 InnovPool / InnovLab TLS 矿池（`*.innovpool.com` / `*.innovlab.cc`）五币种全部 **0% 抽水**，外部矿池 **2%**。如果你所在网络的明文连接不稳定，请使用 SSL。
 - **飞行表（HK / EU 分开推荐，`fast` 节点在前、高防节点在后）**：
   - **HiveOS / Linux 飞行表**：[hiveos-flysheet/](hiveos-flysheet/README.md)（HiveOS 安装包 URL：`https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.7/invminer-2.3.0.7.tar.gz`）
