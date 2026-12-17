@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "version": "2.3.0.9",
+  "channel": "public",
+  "note_sha256": "d4fa9c4b1a3fe4726df4582076ccbe5bda13201f92610fa9bd6b348e7d379822",
+  "reviewed_by": "release-automation-20261217",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.8",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**NOID (`Parano1d` / Poseidon2b) All-Architecture Kernel & `Pair0Lut` Optimization (`SM75` / `SM86` / `SM89` / `SM120`)**: Introduced per-$2^{32}$-nonce-window `Pair0Lut` Round-0 algebraic folding (`parano1d_prep_pair0` + `parano1d_mine_all_v2_p0` / `parano1d_mine_all_v2_vw_p0`) with host-side exact 256-bit tie-breaker verification (`header[1]`), hardware `.X8` scaled shared-memory indexing (`LDS.U.64` / `LDS.64`) with inline-PTX `prmt` byte extraction and 3-input `LOP3 0x96` (`xor3_u64`) trees, dual-pipe `CLMUL=2` balancing for Turing `SM75`, 8-call tower-field partial-round reduction for `SM86`/`SM89`/`SM120`, and Blackwell-specific compile-time absolute shared-memory offset loads with SM-count-adaptive warp-shared dispatch (`<= 56` SMs vs `> 56` SMs). Verified via heat-soaked live InnovPool TLS ABBA benchmarks across 9 GPUs (`v2.3.0.8` baseline vs `v2.3.0.9`, stock clocks) and 257-vector `--self-test` on all 4 architectures.",
+      "evidence": [
+        "commit:14016917",
+        "commit:071993b4",
+        "unit_tests_uminer_parano1d:130_passed",
+        "nvdisasm_hex_sm75_sm86_sm89_sm120:0_errors",
+        "live_abba_9gpu_sm75_sm86_sm89_sm120:all_positive_self_test_257_pass"
+      ]
+    },
+    {
+      "text": "**Windows Critical Pool Connection Fix (`WSAEINVAL` / `os error 10022`)**: Fixed a Windows-only regression introduced in `v2.3.0.7` inside `connect_tcp_cancellable` where non-blocking TCP sockets polled `take_error()` / `peer_addr()` without first waiting on Winsock2 `select()`, causing TCP and TLS pool connections (`Z0`, `NOID`, `QUAN`, `MCA`, `PROX`) on Windows to fail with `os error 10022`. Replaced the Windows branch with standard `ws2_32::select` (`writefds` + `exceptfds` in 100 ms cancellable slices) while preserving prompt shutdown cancellation. Verified on Windows x64 (`RTX 3070 Ti`) with live InnovPool TLS mining on both `Z0` (`fast-hk1.innovpool.com:24143`) and `NOID` (`fast-hk1.innovpool.com:23843`), plus full 6-coin `--self-test`.",
+      "evidence": [
+        "commit:1077a6b9",
+        "unit_tests_uminer_backend:54_passed",
+        "win_60402_rtx3070ti_z0_live_tls_and_6coin_selftest:pass",
+        "win_60402_rtx3070ti_noid_live_tls_abba:pass"
+      ]
+    }
+  ]
+}
