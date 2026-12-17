@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "version": "2.3.0.8",
+  "channel": "public",
+  "note_sha256": "5f84756ff5a1108e591e732cbb8d9099c718eb1f01586d35767e3340018cff0b",
+  "reviewed_by": "release-automation-20261217",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.7",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**New Coin: InnovPool Z0 QPoW (`--coin z0`, aliases `z0-qpow` / `z0qpow`)**: Added full InnovPool Z0 QPoW JSON-RPC 2.0 support over TCP (`:24133` PPLNS / `:24134` SOLO) and TLS (`:24143` PPLNS / `:24144` SOLO), reusing INVminer's compiled Poseidon2 (`qp-poseidon-core 3.1.0`) CUDA and CPU engines with zero duplicate cubins. Enforces read-only 32-byte `nonce_prefix` locking (`NonceScope::Prefix32`), enables `sparse256` with `u64`-overflow-safe randomized starting pages (`0..220,764,687,616`) and 160-bit fallback tail separation per GPU/connection, disables the `opposite` path, supports both full 2,873-character post-quantum `z01...` mainnet addresses and registered `z0w...` worker IDs, negotiates the optional `extensions: [\"pause\"]` protocol to stop scanning immediately during upstream work withdrawals while keeping the pool session and `keepalived` heartbeat alive, and adds `z0` coin selection to HiveOS (`h-config.sh`) and mmpOS (`mmp-launch.sh`). Verified against InnovPool Z0 mainnet pools (`hk.innovpool.com` / `fast-hk1.innovpool.com`) on RTX 5070 Ti (`671.4 MH/s`), RTX 4070 Ti (`588.8 MH/s`), RTX 4060 (`250.5 MH/s`), CMP 40HX (`171.7 MH/s`), and Windows RTX 3070 Ti self-test.",
+      "evidence": [
+        "commit:d5253537",
+        "commit:e54cef44",
+        "commit:2fe82edf",
+        "z0_official_vectors_4_and_refresh_4_and_pause_e2e:pass",
+        "live_z0_innovpool_tls_tcp:40hx_5070ti_4070ti_4060_and_win_3070ti_pass"
+      ]
+    },
+    {
+      "text": "**Proxima (`PROX`) Ada `sm_89` I-Cache Lock-Step Kernel & Steady-State AutoTuner Optimization**: Added mid-loop `BAR.SYNC` L1 instruction-cache lock-step (`bar=1/2` + `reuse_span=24` / `st1_ny`, 60 s deep LNS with 502 `.reuse` tags) for SM 8.9 `z15`, promoted the winning `bar=1 + st1_ny` kernel into `sm89-opt.cuda12.cubin` so CUDA 12.x drivers also benefit while keeping `bar=2` and high-TDP `clmad=22` candidates in `sm89-opt.cuda13.cubin`, added a 600 ms steady-state warmup to `autotune_layout`, and separated power-capped Ada SKUs (`4060..4080`) from high-TDP Ada SKUs (`4090 / L40 / 6000 Ada`) so cold-boost calibration no longer picks `clmad=22` on power-limited boards. Live InnovPool TLS verification on `60003` (stock clocks): **RTX 4070 Ti** rose from `8.582 GH/s` (`v2.3.0.7`) to **`8.684\u20138.718 GH/s`** (`+1.2%\u20131.6%`), and **RTX 4060** rose from `3.541\u20133.550 GH/s` (`v2.3.0.7`) to **`3.594\u20133.606 GH/s`** (`+1.2%\u20131.6%`), while **RTX 5070 Ti** sustained **`11.948 GH/s`** (auto-tune `12.065 GH/s`).",
+      "evidence": [
+        "commit:b0f3c8e5",
+        "commit:9f4ca47e",
+        "nvdisasm_hex_cuda12_cuda13_0_errors",
+        "live_prox_innovpool_tls_60003:4070ti_8.684_8.718_4060_3.594_3.606_5070ti_11.948_pass"
+      ]
+    }
+  ]
+}
