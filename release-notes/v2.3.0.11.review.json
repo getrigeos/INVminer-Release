@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "version": "2.3.0.11",
+  "channel": "public",
+  "note_sha256": "d090b01b8cce9226e954004c16c623686bcd0000806f31d1fe86d9033eda7b69",
+  "reviewed_by": "release-automation-20261219",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.10",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**Fixed Multi-GPU Host RAM OOM (`exit code 137`) & High Host CPU Spin on 4 GiB RAM / 8\u00d7 CMP 30HX Rigs (`--coin trai`)**: Added a single-flight build guard around `shared_epoch_cache` so all GPUs on multi-GPU rigs share a single 256 MiB host cache build instead of allocating `N \u00d7 256 MiB` concurrently on the first job, evicted prior epoch caches before allocating new ones, serialized per-GPU epoch module loading with 16 MiB chunked HtoD cache uploads to avoid concurrent pageable DMA staging spikes, enabled `CU_EVENT_BLOCKING_SYNC` on host-synchronized dual-stream events to eliminate per-GPU 100% host CPU busy-waiting on multi-GPU Celeron rigs, and switched CPU share verification to non-allocating cache lookups so stale shares never trigger epoch-rollover cache thrashing.",
+      "evidence": [
+        "commit:25eb9e3c",
+        "commit:889d27ce",
+        "unit_tests_uminer_trai:5_passed_single_flight_dedup",
+        "scripts_check_30hx_resource_gate_static:pass",
+        "live_30hx_40hx_ram_cpu_vram_gate:pass"
+      ]
+    },
+    {
+      "text": "**Fast-Block Epoch DAG Resilience & Lower Dual-Stream Slice Overhead (`--coin trai`)**: Ensured GPU epoch DAG generation responds cleanly to process shutdown without being aborted by fast same-epoch new-block notifications, widened `DualStream` slice counts (`12\u00d7` tile on Turing, `16\u00d7` tile on Ampere/Blackwell while keeping `< 15 ms` per-tile cancel responsiveness), and tuned `CMP 50HX` tile size to `16K` (saving `306 MiB` VRAM and reducing job-switch latency).",
+      "evidence": [
+        "commit:c77fd83e",
+        "commit:889d27ce",
+        "live_40hx_30hx_fast_block_dag_build_and_shares:pass"
+      ]
+    }
+  ]
+}
