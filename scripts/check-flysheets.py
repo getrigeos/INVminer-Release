@@ -24,8 +24,8 @@ import sys
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-COINS = ("PROX", "NEB", "QUAN", "NOID", "MCA", "Z0")
-FAST_COINS = ("PROX", "NEB", "QUAN", "NOID", "MCA", "Z0")
+COINS = ("PROX", "NEB", "QUAN", "NOID", "MCA", "Z0", "TRAI")
+FAST_COINS = ("PROX", "NEB", "QUAN", "NOID", "MCA", "Z0", "TRAI")
 REGIONS = ("hk", "eu")
 
 HK_HOST_RE = re.compile(r"^(?:fast-hk\d+|hk\d*)\.(?:innovpool\.com|innovlab\.cc)$")

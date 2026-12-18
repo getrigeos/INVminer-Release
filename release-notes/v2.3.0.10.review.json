@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "version": "2.3.0.10",
+  "channel": "public",
+  "note_sha256": "e22f2b345bc7b1fb529c3fcb3866a761a7897bb4c0df8d02b3ce72f16d92e3e7",
+  "reviewed_by": "release-automation-20261218",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.9",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**Tenrai (`TRAI` / TenQ) Multi-Architecture Hand-Crafted SASS Engine & Native PQ-TLS 1.3 (`--coin trai`)**: Added complete Tenrai TenQ GPU mining support with per-architecture hand-crafted SASS cubins across `sm_70`, `sm_75`, `sm_80`, `sm_86`, `sm_89`, `sm_90`, and `sm_120` (pre-built for Mainnet Epochs 0\u20138 plus pure-Rust runtime PTX specialization for all future epochs and future GPUs with zero NVRTC dependency), architecture-adaptive pipelines (`V11_FUSED_ADA` on Ada `sm_89`, `V11_DUAL` with `LDG.256` on Blackwell `sm_120`, low-latency dual-stream overlapped tiles on Turing / Ampere / Volta), native pure-Rust TLS 1.3 `X25519MLKEM768` post-quantum handshake with ALPN `tenrai-mining/1`, clean GPU VRAM release on stop, and integrated NVML overclocking (`--oc-power-limit`, `--oc-core-offset`, `--oc-mem-offset`, `--oc-mem-lock`). Verified across Turing (`CMP 30HX` / `40HX` / `50HX`), Ampere (`RTX 3070 Ti` / `3080`), Ada (`RTX 4060` / `4070 Ti`), and Blackwell (`RTX 5060` / `5070` / `5070 Ti`) on both Linux and Windows.",
+      "evidence": [
+        "commit:82e83de4",
+        "commit:2635f6a3",
+        "unit_tests_uminer_trai:4_passed_official_vectors",
+        "live_pqtls_x25519mlkem768_innovpool:pass",
+        "live_head_to_head_fl4shminer_30hx_40hx_50hx:all_positive",
+        "live_multi_gpu_60003_and_win60402_7coin_selftest:pass"
+      ]
+    },
+    {
+      "text": "**Universal Pool Failover CLI Flags (`--pool-failover-mode`, `--pool-failover-after`, `--pool-primary-recheck`)**: Unified pool failover flags across all 7 supported coins (`TRAI`, `NOID`, `Z0`, `NEB`, `MCA`, `PROX`, `QUAN`) with `primary` / `priority` / `rotate` mode aliases and fail-open handling for unrecognized values so shared HiveOS and Windows flight sheets never fail to start due to per-coin flag differences.",
+      "evidence": [
+        "commit:958ffa6f",
+        "live_40hx_plaintext_and_win60402_failover_priority:pass"
+      ]
+    }
+  ]
+}
