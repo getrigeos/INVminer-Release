@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "version": "2.3.0.14",
+  "channel": "public",
+  "note_sha256": "0294ab4685c52381c5d5cb7171781328a633fbb709e28407d524f6b3429bfc31",
+  "reviewed_by": "release-automation-20261219",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.13",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**Fixed Tenrai (`TRAI`) Turing (`CMP 30HX / 40HX / 50HX`) Live-Pool Hashrate Drops & Oscillation (`--coin trai`)**: Reduced the Turing default per-slice batch from `tile * 256` (`8.65M` nonces, `~4.8\u20136.2s` per slice under `5000 MHz` lock) to responsive sub-0.4s slices (`tile * 16 = 540,672` nonces on `CMP 30HX`, `~0.29s` stock / `~0.37s` at `5000 MHz`), added hardware CUDA-event tile progress tracking (`ev_tile_done`) so mid-slice job switches accurately credit completed tiles without losing shares, and changed cancelled empty slices to return `BatchFailure::Cancelled` instead of overwriting the live hashrate gauge to `0 H/s`. Verified on 9 live GPUs (`CMP 30HX` at `125W` [`2.026 MH/s`] and `5000 MHz` lock [`1.523 MH/s`], `CMP 40HX`, `RTX 4060 / 4070 / 4070 Ti`, `RTX 5060 / 5070 / 5070 Ti / 5080`) with steady `99.4%\u2013100.0%` GPU utilization and low-RAM 30HX resource gate (`VmHWM = 722.3 MiB`, steady host CPU `2.3%` avg / `3.9%` max, `0 MiB` residual VRAM after exit).",
+      "evidence": [
+        "commit:c57586ba",
+        "live_pool_65s_9gpus_60002_4gpu_13p04mhs_60003_5gpu_14p90mhs_util_99p4_100pct:pass",
+        "live_pool_60s_cmp30hx_lock5001_5000mhz_1p523mhs_no_drop_no_nvtool:pass",
+        "live_30hx_resource_gate_vmhwm_722p3mib_cpu_2p3pct_vram_0leak:pass"
+      ]
+    },
+    {
+      "text": "**Native `CMP 30HX` `5001 MHz` (and `5000 MHz` Auto-Aligned) Memory Lock Without `nvtool` + Zero-Touch Default OC**: Added `NVIDIA CMP 30HX` to the native RM limit-lock matrix (`LIMIT_LOCK_MODELS` / `LIMIT_ONLY`, matching `CMP 40HX` and `CMP 50HX`) across all coins (`TRAI`, `PROX`, `QUAN`, `Z0`, `NOID`, `NEB`) so `--oc-mem-lock 5001` and `--oc-mem-lock 5000` lock P3 memory at `5000 MHz` directly on mmpOS / plain Linux (no `nvtool` required) and drivers `610.43`, `615`, `595`, and `580`, instead of snapping to `Unlock (7000 MHz)`, with automatic restoration on exit. Without `--oc-*` flags, INVminer performs zero OC initialization and leaves external OS overclock settings untouched.",
+      "evidence": [
+        "commit:c57586ba",
+        "cargo_test_invminer_gpu_oc_242_passed_incl_cmp30hx_5000_5001_no_nvtool_and_no_request_noop:pass",
+        "live_60002_cmp30hx_no_nvtool_5001_5000_reads_5000mhz_and_restores_cleanly:pass",
+        "live_60002_cmp30hx_no_oc_flags_zero_oc_init_pl_unchanged:pass"
+      ]
+    },
+    {
+      "text": "**Fine Two-Phase PCIe Host-DAG Auto-Calibration for Ada & Blackwell (`--coin trai`)**: Upgraded `calibrate_pcie_split` to a coarse+fine sweep up to `60 MiB` (capturing card-specific optimal split points on `RTX 4060 / 4070 / 5070 / 5070 Ti / 5080`) while staying disabled on Turing and low-RAM (`< 12 GiB`) rigs.",
+      "evidence": [
+        "commit:c57586ba",
+        "live_pool_65s_ada_blackwell_60002_60003_multigpu_selftest_and_pool:pass",
+        "package_unified_hiveos_45p08mib_cuda12_glibc230_cuda13_glibc234_win64:pass"
+      ]
+    }
+  ]
+}
