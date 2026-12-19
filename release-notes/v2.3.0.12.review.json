@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "version": "2.3.0.12",
+  "channel": "public",
+  "note_sha256": "82b504a784257081186f10852115e602e85a25fac3d4887316c6887a0dbb3a2e",
+  "reviewed_by": "release-automation-20261219",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.11",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**Major All-Architecture Tenrai (`TRAI` / TenQ) Performance Upgrade (`--coin trai`)**: Introduced per-architecture V45.2 TenQ SASS pipelines across Blackwell (`sm_120`), Ada (`sm_89`), Ampere (`sm_86`), and Turing (`sm_75`): Blackwell (`RTX 5080 / 5070 Ti / 5070 / 5060`) combines native Hardware Persisting L2 (`CU_LIMIT_PERSISTING_L2_CACHE_SIZE` + `CU_LAUNCH_ATTRIBUTE_ACCESS_POLICY_WINDOW`), `LDG.256` `L2::evict_first` outside the persisting window, `L2::evict_last`/`evict_first` ring hints, and streaming `st.global.cs` seed generation (`+2.53%` to `+8.46%` over `v2.3.0.11` across `RTX 5080 / 5070 Ti / 5070 / 5060`); Ada (`RTX 4070 Ti / 4070 / 4070 SUPER / 4060`) upgrades to the new `19+1` SMEM-staged MEGA pipeline with streaming DAG loads (`+0.98%` to `+1.73%` over `v2.3.0.11`, verified compatible with Driver 535.171.04 via `.version 7.8` PTX fallback); Ampere (`RTX 3080`) reaches `5.079 MH/s` with `v45-mega-amp-18p2-sass`; Turing (`CMP 30HX / 40HX / 50HX`) keeps the `v32-dual-turing-sass` path (`1.782 MH/s` on `CMP 30HX @ 75W`, `2.601 MH/s` on `CMP 40HX`, `3.634 MH/s` on `CMP 50HX`).",
+      "evidence": [
+        "commit:6832e145",
+        "unit_tests_uminer_trai:5_passed",
+        "silicon_12gpu_selftest_and_bench_5080_5070ti_5070_5060_4070ti_4070_4070s_4060_3080_50hx_40hx_30hx:pass",
+        "driver_535_ptx78_4070s_selftest:pass"
+      ]
+    },
+    {
+      "text": "**Self-Calibrated Zero-Copy PCIe Host DAG Split with Strict Low-RAM 30HX Guard (`--coin trai`)**: Automatically probes per-GPU PCIe bandwidth at epoch load on `sm_86+` hosts with `>= 12 GiB` total RAM and `>= 4 GiB` available RAM, keeping a small host-mapped DAG tail only when silicon A/B probing measures a `>= +0.4%` gain and freeing it immediately otherwise; strictly disabled (`0 B` allocated) on Turing (`sm_75`) and low-RAM multi-GPU rigs (`VmHWM = 547.9 MiB`, `SteadyCPU = 2.4%`, `0 MiB` residual VRAM after `SIGTERM` verified live on `CMP 30HX`).",
+      "evidence": [
+        "commit:6832e145",
+        "scripts_check_30hx_resource_gate_static:pass",
+        "live_30hx_ram_cpu_vram_gate_vmhwm_547mib_cpu_2p4pct_vram_0leak:pass",
+        "live_50hx_pqtls_pool_and_sigterm_vram_0mib:pass"
+      ]
+    }
+  ]
+}
