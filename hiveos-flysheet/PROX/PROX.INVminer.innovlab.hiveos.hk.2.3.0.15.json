@@ -1,5 +1,5 @@
 {
-  "name": "PROX.INVminer.innovlab.hiveos.hk.2.3.0.14",
+  "name": "PROX.INVminer.innovlab.hiveos.hk.2.3.0.15",
   "isFavorite": false,
   "items": [
     {
@@ -14,8 +14,8 @@
       "miner_alt": "invminer",
       "miner_config": {
         "miner": "invminer",
-        "software_version": "2.3.0.14",
-        "install_url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.14/invminer-2.3.0.14.tar.gz",
+        "software_version": "2.3.0.15",
+        "install_url": "https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.15/invminer-2.3.0.15.tar.gz",
         "algo": "proxima",
         "template": "%WAL%.%WORKER_NAME%",
         "url": "stratum+ssl://fast-hk1.innovpool.com:19701,stratum+ssl://fast-hk2.innovpool.com:19701,stratum+ssl://hk.innovpool.com:19701",

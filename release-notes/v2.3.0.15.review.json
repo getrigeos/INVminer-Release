@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "version": "2.3.0.15",
+  "channel": "public",
+  "note_sha256": "1545d440e31bf298153558b8ecaa67404b9ba180796c8212ef59d56cbd7bdd5e",
+  "reviewed_by": "invminer-release-agent",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.14",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**Major Tenrai (`TRAI` / TenQ) Performance Gains Across CMP & Ada GPUs (`--coin trai`)**: Enabled per-GPU DAG layout, SM75 planar/single-item kernels, 10.25 KiB streaming `tenq_final_soa16`, L2 evict-first planar record stores, and per-GPU Ada L2 window + host-memory-bounded PCIe split calibration by default (`INVMINER_TRAI_GPU_TUNE=0` restores the previous path). Measured live-pool steady-state gains vs `v2.3.0.14`: `CMP 30HX` (`75 W`, `+100 MHz` core, `7000 MHz` mem) **`1.9175 MH/s`** (**`+4.47%`**, DAG build `2.23x` faster, `5001 MHz` lock **`+0.72%`**), `CMP 40HX` (`110 W`) **`2.4776 MH/s`** (**`+3.90%`**, **`+3.52%`** efficiency), `CMP 50HX` (`160 W`) **`3.7062 MH/s`** (**`+0.39%`**), and `RTX 4090` (`450 W`) **`6.8098 MH/s`** (**`+2.74%`**).",
+      "evidence": [
+        "projects/trai/TRAI-CUDA-MULTIGPU-20261220.md",
+        "commit:b011a2eb",
+        "commit:0cc48c26",
+        "commit:2ba5ab8f"
+      ]
+    },
+    {
+      "text": "**Native AMD GPU Support (OpenCL) for Tenrai (`TRAI`) & Zero-`libcuda.so.1` Unified Binary (`--coin trai --trai-amd`)**: Added native OpenCL backend supporting AMD RDNA 2/3/4 and CDNA GPUs (wave32/wave64 persistent two-queue pipeline, verified on `RX 6650 XT` at `1.844 MH/s`) and removed hard `libcuda.so.1` dynamic linkage so AMD-only Linux/HiveOS rigs launch cleanly without NVIDIA drivers while pure-NVIDIA rigs touch zero OpenCL libraries.",
+      "evidence": [
+        "commit:1518836c",
+        "crates/coins/trai/src/opencl.rs",
+        "packaging/hiveos/h-select.py"
+      ]
+    },
+    {
+      "text": "**Tenrai (`TRAI`) V57 Zero-`d_seeds` & Multi-Arch Support (Pascal `sm_61`, `CMP 170HX` `sm_80`, Ampere/Ada/Blackwell)**: Added Pascal `GTX 10` series and `CMP 170HX` dedicated TenQ pipelines, eliminated intermediate `d_seeds` traffic on V57 MEGA kernels, fixed an RTX 3080 (`sm_86`) self-test PCIe split bounds bug, and pruned unused SM kernel blobs from host RAM on startup (`CMP 30HX` live resource gate: `VmHWM = 705.1 MiB`, steady host CPU `2.3%` avg / `2.9%` max, `0 MiB` residual VRAM after exit).",
+      "evidence": [
+        "commit:1518836c",
+        "commit:8c03263e",
+        "scripts/check-30hx-resource-gate.py"
+      ]
+    },
+    {
+      "text": "**Unified `invminer` Branding Across Binaries & Logs**: Renamed remaining internal crate and log target identifiers to `invminer_*` for clean console output and HiveOS/RigeOS telemetry integration while retaining zero-touch default OC and native `CMP 30HX / 40HX / 50HX` `5001 MHz` memory lock without `nvtool`.",
+      "evidence": [
+        "commit:1518836c",
+        "crates/gpu-oc/src/memory_modes.rs"
+      ]
+    }
+  ]
+}

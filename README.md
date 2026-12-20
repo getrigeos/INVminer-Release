@@ -2,19 +2,19 @@
 
 Public unified NVIDIA miner for **TRAI (Tenrai TenQ)**, **Z0 (QPoW)**, **NEB (1.1.0)**, **MCA (MercaHash V2)**, **NOID**, **PROX (Proxima upgrade-6)**, and **QUAN**.
 
-- **Current Release**: [v2.3.0.14](https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.14)
+- **Current Release**: [v2.3.0.15](https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.15)
 - **Developer Fee**: **0%** on InnovPool / InnovLab (`*.innovpool.com` / `*.innovlab.cc`, TLS) for all 7 coins; **2%** on external pools for NEB / MCA / NOID / PROX / QUAN via embedded signed fee policies (**0%** for TRAI / Z0).
-- **Platforms**: HiveOS / mmpOS (`invminer-2.3.0.14.tar.gz`), Linux x86_64 CUDA 12 / CUDA 13, and Windows x64 (`invminer-v2.3.0.14-windows-x86_64.zip`).
+- **Platforms**: HiveOS / mmpOS (`invminer-2.3.0.15.tar.gz`), Linux x86_64 CUDA 12 / CUDA 13, and Windows x64 (`invminer-v2.3.0.15-windows-x86_64.zip`).
 - **Support & Community (Discord)**: <https://discord.gg/NDVsmSJ72X>
 
 ## Flight Sheets (HK & EU Separated · `fast` First → DDoS-Protected Fallback)
 
 - **HiveOS / Linux Flight Sheets**: [hiveos-flysheet/](hiveos-flysheet/README.md)
   - Separate **HK (Asia)** and **EU (Europe)** sheets for `TRAI`, `Z0`, `MCA`, `NOID`, `NEB`, `PROX`, and `QUAN` (`fast-*` nodes first, DDoS-protected nodes as failover).
-  - HiveOS Installation URL: `https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.14/invminer-2.3.0.14.tar.gz`
+  - HiveOS Installation URL: `https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.15/invminer-2.3.0.15.tar.gz`
 - **Windows Flight Sheets (Use with RigeOS Win Client)**: [rigeos-win-flysheet/](rigeos-win-flysheet/README.md)
   - **Requires [RigeOS Win Client](https://github.com/getrigeos/rigeos-win-client/releases/latest)** ([Setup `.exe`](https://github.com/getrigeos/rigeos-win-client/releases/download/rigeosclient-v0.1.64/RigeOS-Win-Client-Setup-0.1.64.exe)).
-  - Separate **HK** and **EU** sheets for `TRAI`, `Z0`, `MCA`, `NOID`, `NEB`, `PROX`, and `QUAN` (`fast-*` first → DDoS-protected fallback), backed by the verified wrapper [INVminer-rigeos-win-release v2.3.0.14](https://github.com/getrigeos/INVminer-rigeos-win-release/releases/tag/v2.3.0.14).
+  - Separate **HK** and **EU** sheets for `TRAI`, `Z0`, `MCA`, `NOID`, `NEB`, `PROX`, and `QUAN` (`fast-*` first → DDoS-protected fallback), backed by the verified wrapper [INVminer-rigeos-win-release v2.3.0.15](https://github.com/getrigeos/INVminer-rigeos-win-release/releases/tag/v2.3.0.15).
 
 ## Quick Pool Reference (InnovPool / InnovLab TLS — 0% Fee)
 
@@ -34,7 +34,7 @@ Public unified NVIDIA miner for **TRAI (Tenrai TenQ)**, **Z0 (QPoW)**, **NEB (1.
 
 - **Official Releases & Checksums**: <https://github.com/getrigeos/INVminer-Release/releases/latest>
 - **Signing Keys**: [trust/README.md](trust/README.md) · [trust/PROXIMA.md](trust/PROXIMA.md)
-- **Standalone Windows x64 ZIP**: <https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.14/invminer-v2.3.0.14-windows-x86_64.zip>
+- **Standalone Windows x64 ZIP**: <https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.15/invminer-v2.3.0.15-windows-x86_64.zip>
 - **Flight Sheet Generator & Diagnostics**: [rigeos.ai](https://rigeos.ai/?src=invminer-readme)
 
 ---
@@ -43,9 +43,9 @@ Public unified NVIDIA miner for **TRAI (Tenrai TenQ)**, **Z0 (QPoW)**, **NEB (1.
 
 统一版 NVIDIA 矿工，支持 **TRAI（Tenrai TenQ）**、**Z0（QPoW）**、**NEB（1.1.0）**、**MCA（MercaHash V2）**、**NOID**、**PROX（Proxima upgrade-6）** 与 **QUAN**。
 
-- **当前版本**：[v2.3.0.14](https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.14)
+- **当前版本**：[v2.3.0.15](https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.15)
 - **社区支持与反馈（Discord）**：<https://discord.gg/NDVsmSJ72X>
 - **抽水策略**：连 InnovPool / InnovLab TLS 矿池（`*.innovpool.com` / `*.innovlab.cc`）全部币种 **0% 抽水**，外部矿池 NEB / MCA / NOID / PROX / QUAN 为 **2%**（TRAI / Z0 为 **0%**）。如果你所在网络的明文连接不稳定，请使用 SSL。
 - **飞行表（HK / EU 分开推荐，`fast` 节点在前、高防节点在后）**：
-  - **HiveOS / Linux 飞行表**：[hiveos-flysheet/](hiveos-flysheet/README.md)（HiveOS 安装包 URL：`https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.14/invminer-2.3.0.14.tar.gz`）
+  - **HiveOS / Linux 飞行表**：[hiveos-flysheet/](hiveos-flysheet/README.md)（HiveOS 安装包 URL：`https://github.com/getrigeos/INVminer-Release/releases/download/v2.3.0.15/invminer-2.3.0.15.tar.gz`）
   - **Windows 飞行表（需配合 RigeOS Win Client 使用）**：[rigeos-win-flysheet/](rigeos-win-flysheet/README.md)（客户端下载：[RigeOS Win Client](https://github.com/getrigeos/rigeos-win-client/releases/latest) · [安装包 `.exe`](https://github.com/getrigeos/rigeos-win-client/releases/download/rigeosclient-v0.1.64/RigeOS-Win-Client-Setup-0.1.64.exe)）
