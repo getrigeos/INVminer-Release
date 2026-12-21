@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "version": "2.3.0.17",
+  "channel": "public",
+  "note_sha256": "59f7503d03e31dc6ce63719272bc3ee30f8d9aa6687b04166ea9012b4317e8ac",
+  "reviewed_by": "invminer-release-agent",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.16",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**Tenrai (`TRAI` / TenQ) CMP 30HX SM75 Store-Policy Fix & Performance Boost**: Fixed the `v2.3.0.16` mixed `ST.E.128` / `STG.E.128` cache-policy regression on `CMP 30HX` by adding dedicated SM75 `tenq_search_cmp30` (Epochs 3\u20138, unified evict-first stores) and `tenq_final_cmp30` schedules while keeping all other GPUs untouched. Verified on a 7\u00d7 `CMP 30HX` / 3.7 GiB RAM rig (`--oc-core-lock 1410 --oc-core-offset 120 --oc-power-limit 100`, Epoch 4 live pool): **`13.93 MH/s`** steady total (**`1.99 MH/s`** per card, **`+3.76%`** vs `v2.3.0.16` and **`+1.63%`** vs `v2.3.0.15`) at **`VmHWM = 674.9 MiB`** host RAM and **`13.79%`** single-core CPU; single-card `75 W / +100 MHz` matched runs measured **`+3.07%`** vs `v2.3.0.16` and **`+2.35%`** vs `v2.3.0.15`.",
+      "evidence": [
+        "commit:8a06c493",
+        "commit:d1715e3a",
+        "commit:9787fed3",
+        "crates/coins/trai/kernels/schedule_sm75_cmp30.py",
+        "projects/trai/30hx-sm75-20261221/README.md"
+      ]
+    },
+    {
+      "text": "**Default Exclusion of Integrated AMD GPUs (iGPU / APU) on `TRAI` + `--trai-include-igpu` Opt-In**: `TRAI` AMD OpenCL discovery now skips integrated AMD GPUs / APUs by default (matching `host_unified_memory`, Ryzen APU `gfx` targets, `<= 4` CUs, or `< 2.5 GiB` global memory) so mixed NVIDIA + Ryzen desktop rigs mine only on discrete GPUs out of the box without manual `--devices` filtering. Discrete AMD GPUs (verified on `AMD Radeon VII gfx906`) continue to auto-detect with zero extra flags; users who want to mine on an APU can explicitly pass `--trai-include-igpu` or set `INVMINER_TRAI_INCLUDE_IGPU=1`.",
+      "evidence": [
+        "commit:59921c85",
+        "commit:7378caf0",
+        "crates/coins/trai/src/opencl.rs",
+        "crates/coins/trai/src/adapter.rs",
+        "crates/coins/trai/src/registration.rs"
+      ]
+    }
+  ]
+}
