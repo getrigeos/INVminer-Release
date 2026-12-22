@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "version": "2.3.0.20",
+  "channel": "public",
+  "note_sha256": "279feb11d6323d58ec98e09c8962cabfb07689a4a33371e000df633e7a4f1f8f",
+  "reviewed_by": "invminer-release-agent",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.19",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**TRAI AMD GCN5 Cross-Epoch Stability & Throughput Fix (Radeon VII / `gfx906`)**: Resolved the `-5%` steady-state hashrate drop that occurred on certain Tenrai epochs (such as Epoch 5) on AMD GCN5 (`gfx906`) GPUs by automatically detecting sub-optimal register-pressure wave packing at epoch compile time and promoting affected epoch kernels to symmetric 2 waves/SIMD, while disabling automatic host-split calibration by default on AMD rigs to prevent low-bandwidth PCIe regressions. Live-verified on a 5\u00d7 Radeon VII rig at Epoch 5 (`14.62 MH/s` total, `2.924 MH/s` per card, `+5.3%` recovery vs v2.3.0.19; `912 MiB` RSS, `3.2%` CPU).",
+      "evidence": [
+        "commit:afe97571",
+        "commit:5d9c54ac",
+        "crates/coins/trai/src/opencl.rs",
+        "rig9-34600:5x-RadeonVII-TRAI-epoch5-live-20261222"
+      ]
+    },
+    {
+      "text": "**NEB Sparse Kernel & Multi-Architecture Optimization (`CMP 30HX / 40HX`, Ampere, Ada, Blackwell)**: Added `KMAX=5` lean ALU specialization, TU116 (`CMP 30HX` / GTX 16) zero-spill FP16 (`HFMA2`) score accumulation, adaptive sparse overflow recovery (`ov_max_ent`) for high-density blocks, `SM89` 3-input `IADD3` accumulation, and balanced multi-slice L2 tiling on Turing/Ampere GPUs. Verified live on `RTX 4090` (`2,401\u20132,424 MH/s` on InnovPool; `284.2 MH/s` high-density / `417.2 MH/s` mid-density / `1,419.0 MH/s` normal-density benchmarks), `CMP 40HX` (`395.9\u2013396.2 MH/s` live), and `RTX 3070 Ti` Windows (`210.6\u2013217.2 MH/s` live).",
+      "evidence": [
+        "commit:afe97571",
+        "commit:53ce2fb1",
+        "vendor/neb/pow/gpu/nebhash2_cmp_tess.cu",
+        "vendor/neb/pow/gpu/cmp30_split_runtime.h",
+        "01pool-quan-40hx:CMP40HX-NEB-live-20261222",
+        "01pool-quan-miner-previous:RTX4090-NEB-live-20261222",
+        "win-60402:RTX3070Ti-NEB-live-20261222"
+      ]
+    },
+    {
+      "text": "**Compact HiveOS Package & Full Multi-Coin Verification**: Trimmed superseded NEB dense kernels and out-of-target architecture stubs so the dual-CUDA HiveOS/mmpOS package stays compact at **47.56 MiB** (`< 48 MiB`), while passing all resource (`CMP 30HX` `VmHWM 541.8 MiB`, `0.7%` CPU), zero-OC interference, native `5001/5000 MHz` lock/restore, multi-GPU fault isolation, and GPU hardware reporting (v1) gates across Linux and Windows.",
+      "evidence": [
+        "commit:afe97571",
+        "invminer-60002:30HX-resource-and-OC-gates-20261222",
+        "invminer-60002:5GPU-mixed-AMD-NVIDIA-TRAI-live-20261222",
+        "win-60402:Windows-multicoin-verify-20261222"
+      ]
+    }
+  ]
+}
