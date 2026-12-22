@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "version": "2.3.0.19",
+  "channel": "public",
+  "note_sha256": "ca8cd18d2c8888fcb93b4325b8fb9c8c1551a140f9b174b425ba77eefe35b18b",
+  "reviewed_by": "invminer-release-agent",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.18",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**PROX Native AMD OpenCL Backend (Auto-Detect, Zero CUDA Dependency)**: Added a native OpenCL backend for `PROX` supporting AMD GCN5 (`gfx906`, e.g. Radeon VII) and RDNA2/3/4 discrete GPUs with automatic discrete GPU detection, default integrated-GPU exclusion, and zero `libcuda.so.1` dependency on pure-AMD rigs. Live-verified on a 5× Radeon VII rig (`12.31–12.40 GH/s` total, `2.476 GH/s` per card, `+29%` vs ProxiChorizo) and an RX 6650 XT (`1.464 GH/s` at 52 W).",
+      "evidence": [
+        "commit:d820982e",
+        "crates/coins/proxima/src/opencl.rs",
+        "rig9-34600:5x-RadeonVII-PROX-live-20261222",
+        "invminer-60002:RX6650XT-PROX-live-20261222"
+      ]
+    },
+    {
+      "text": "**PROX Low-RAM Multi-GPU Stability & Resource Optimization (CMP 30HX Crash Fix)**: Resolved recurring crash/restart loops on low-RAM multi-GPU `CMP 30HX` rigs running `PROX`, eliminating unnecessary OpenCL probe overhead on NVIDIA-only rigs and optimizing Linux host wait wakeups, callback allocations, and memory usage. Live-verified on a 7× `CMP 30HX` / 3.7 GiB RAM rig (`13.19 GH/s`, `Pss_Anon 97.6 MiB`, `VmHWM 580.8 MiB`, `15.8%` host CPU).",
+      "evidence": [
+        "commit:d820982e",
+        "commit:bc90b4a0",
+        "crates/coins/proxima/src/gpu.rs",
+        "rig-34601:7x-CMP30HX-PROX-live-20261222"
+      ]
+    },
+    {
+      "text": "**PROX NVIDIA Kernel, Steady Throughput & Stale Accounting Improvements**: Added warp-uniform `zero0_b7` / 192-core deep LNS schedules across Turing (`sm_75`), Ampere (`sm_86`), Ada (`sm_89`), and Blackwell (`sm_120`), separated pool-reported vs locally expired stale counters while preserving per-device totals, tightened reconnect backoff, and fixed `nvtool` already-set handling.",
+      "evidence": [
+        "commit:d820982e",
+        "commit:49f05481",
+        "commit:a01dcf0b",
+        "crates/coins/proxima/src/cuda.rs"
+      ]
+    },
+    {
+      "text": "**TRAI Multi-GPU CMP 30HX / 40HX / 50HX Scheduling Optimization**: Integrated multi-GPU launch and finalization improvements for `CMP 30HX` (88-warp result scheduling), `CMP 40HX` (paired 8-wave result grouping), and `CMP 50HX` (isolated single-item search).",
+      "evidence": [
+        "commit:d820982e",
+        "commit:e83f1d80",
+        "crates/coins/trai/src/cuda.rs"
+      ]
+    },
+    {
+      "text": "**All-Coin GPU Hardware Reporting Protocol (v1)**: All supported coins (`TRAI`, `Z0`, `PROX`, `NEB`, `NOID`, `QUAN`, `MCA`, `PRL`) now append normalized active mining GPU models and counts to the existing `agent` / `user_agent` handshake field (e.g. `invminer-trai/2.3.0.19 (4070Ti*8)`), strictly capped at `<= 64` printable ASCII bytes with count-preserving `,+N` folding, honoring `--devices` exclusions and reflecting updated online GPU counts after reconnect or fault quarantine.",
+      "evidence": [
+        "commit:d820982e",
+        "crates/core/src/gpu_agent.rs",
+        "scripts/check-gpu-agent-reporting-gate.py"
+      ]
+    }
+  ]
+}
