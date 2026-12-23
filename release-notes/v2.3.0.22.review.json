@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "version": "2.3.0.22",
+  "channel": "public",
+  "note_sha256": "ea531a23deedc1f446fc51cb38920f842f0812ddc9464b551654171e3221d42f",
+  "reviewed_by": "invminer-release-agent",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.21",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**Fix CMP 30HX TRAI (`TenQ`) Regression Across All Power & Memory Tiers**: Restored the measured CMP 30HX `sm_75` search/final schedules (`tenq_search_cmp30` / `tenq_final_cmp30`), restored the sub-half-second `39,424` tile size, disabled speculative `DualPrefetch` and unused 1-warp probing on `CMP 30HX`, and kept the pruned `tenq_seed_soa32` optimization. Live InnovPool A/B on `CMP 30HX` (`Epoch 5`) recovered **`+3.6%` to `+13.8%` vs v2.3.0.21** and outperformed **v2.3.0.20 by `+1.05%` to `+4.55%`** across every tested tier: `PL=85 W` (`1.976 MH/s`, `23.30 kH/W`, `+6.59%` vs v2.3.0.21 / `+1.05%` vs v2.3.0.20), `5001 MHz / 1200 MHz` (`1.514 MH/s`, `67.8 W`, `+13.81%` vs v2.3.0.21 / `+4.55%` vs v2.3.0.20), `7000 MHz / 1410\u20131500 MHz` (`1.993\u20132.020 MH/s`, `+5.8%` to `+9.6%` vs v2.3.0.21 / `+2.3%` to `+3.6%` vs v2.3.0.20), `7500 MHz (+1000) / 1500 MHz` (`2.166 MH/s`, `22.23 kH/W`, `+7.20%` vs v2.3.0.21 / `+3.85%` vs v2.3.0.20), and `7800 MHz (+1600) / 1620 MHz` (`2.284 MH/s`, `+3.60%` vs v2.3.0.21 / `+4.26%` vs v2.3.0.20).",
+      "evidence": [
+        "commit:26e4cdae",
+        "commit:2231a635",
+        "crates/coins/trai/src/cuda.rs",
+        "crates/coins/trai/kernels/tenq_prod.cu",
+        "crates/coins/trai/kernels/sass_opt_tenq.py",
+        "rig-34601:GPU4-7tier-3way-AB-20261223"
+      ]
+    },
+    {
+      "text": "**Volta (`V100`) & `CMP 40HX` Optimizations Preserved**: Keeps all `Tesla V100-PCIE-16GB` (`sm_70` Quad-Planar, `+7.2%` to `+8.1%`) and `CMP 40HX` (`sm_75` 34-SM) TRAI improvements from v2.3.0.21 intact alongside embedded signed fee policies and optimal fee-pool routing across all coins.",
+      "evidence": [
+        "commit:26e4cdae",
+        "01pool-quan-40hx:TRAI-selftest-20261223",
+        "V100:TRAI-live-20261223"
+      ]
+    },
+    {
+      "text": "**Permanent CMP 30HX Anti-Regression Release Gate & Compact HiveOS Archive**: Added automated `CMP 30HX` `sm_75` schedule and `39,424` tile verification directly into the release gate. Dual-CUDA HiveOS / mmpOS package stays under `48 MiB` at **47.95 MiB**, passing all resource, OC zero-interference, native `5001/5000 MHz` lock/restore, multi-GPU fault isolation, GPU hardware reporting (v1), and detached RSA-3072 signature gates across Linux and Windows.",
+      "evidence": [
+        "commit:26e4cdae",
+        "scripts/check-30hx-resource-gate.py",
+        "nl4090:HIVEOS_STATIC_GATE-47.95MiB-20261223",
+        "win-60402:WIN_V23022_MSVC_PASS-20261223",
+        "tokyo:RSA3072-6sig-20261223"
+      ]
+    }
+  ]
+}
