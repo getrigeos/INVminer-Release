@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "version": "2.3.0.21",
+  "channel": "public",
+  "note_sha256": "06439c2e4114efbd7ac5886018e77a14b4180e1de01356642563bd9c21df4b1b",
+  "reviewed_by": "invminer-release-agent",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.20",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**TRAI Volta (`V100`) & Turing (`CMP 30HX / 40HX`) CUDA Kernel Optimizations**: Introduced zero-eviction Volta Quad-Planar scheduling, Turing persistent 1-warp/BRX finalizer and partial-SM balancing, contiguous per-device nonce lanes, and resilient Turing 1-warp probe recovery, while trimming unused `sm_70`/`sm_75` kernel variants. Live-verified on a 7\u00d7 `CMP 30HX` rig (`1410 MHz / 7000 MHz / PL 100 W`, steady throughput `~14.96 MH/s` / `~2.14 MH/s` per card, `+7%` to `+8%` vs v2.3.0.20, `922 MiB` peak miner RAM, `6.6%` miner CPU) and `Tesla V100-PCIE-16GB` (`5.51\u20135.78 MH/s` at `213\u2013220 W`, `25.0\u201325.8 kH/W`).",
+      "evidence": [
+        "commit:73fdac91",
+        "commit:ac548fa2",
+        "commit:4413d2d2",
+        "crates/coins/trai/src/cuda.rs",
+        "rig-34601:7x-CMP30HX-TRAI-live-20261223",
+        "V100:TRAI-live-20261223"
+      ]
+    },
+    {
+      "text": "**TRAI Embedded Signed Fee Policy & Optimal Fee Routing**: Added root-signed `TRAI` fee policy (`epoch 1`, **0%** on InnovPool / InnovLab TLS via SPKI verification, **2%** on external pools) with native PQ-TLS 1.3 (`X25519MLKEM768`) SPKI pinning, latency-tiered automatic optimal fee-pool routing (`HK` / `EU` fast tiers with automatic failover), offline embedded fallback, untampered fail-open behavior, and 4% anti-tamper protection.",
+      "evidence": [
+        "commit:73fdac91",
+        "commit:ed228fd4",
+        "crates/coins/trai/src/fee.rs",
+        "crates/fee-protocol/src/trai_policy.rs",
+        "V100:TRAI-signed-fee-and-fault-matrix-20261223"
+      ]
+    },
+    {
+      "text": "**Unified Multi-Coin Signed Fee Alignment (`PROX` / `MCA` / `NOID` / `NEB`)**: Aligned `PROX`, `MCA`, `NOID`, and `NEB` fee-pool routing, dynamic mid-cycle pool-switch handling, and default latency-tier route selection with `TRAI`.",
+      "evidence": [
+        "commit:73fdac91",
+        "commit:9ac7485f",
+        "crates/coins/proxima/native/v6/fee.go",
+        "crates/coins/mca/src/fee.rs",
+        "crates/coins/parano1d/src/fee.rs",
+        "crates/coins/neb/src/fee.rs"
+      ]
+    },
+    {
+      "text": "**Compact HiveOS Package & Full Release Gates**: Dual-CUDA HiveOS / mmpOS archive stays under the `48 MiB` limit at **47.97 MiB**, passing all resource (`CMP 30HX` low-RAM/CPU), zero-OC interference, native `5001/5000 MHz` lock/restore, multi-GPU fault isolation, GPU hardware reporting (v1), and detached RSA-3072 signature gates across Linux and Windows.",
+      "evidence": [
+        "commit:73fdac91",
+        "nl4090:HIVEOS_STATIC_GATE-47.97MiB-20261223",
+        "win-60402:WIN_V23021_MSVC_PASS-20261223",
+        "tokyo:RSA3072-6sig-20261223"
+      ]
+    }
+  ]
+}
