@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "version": "2.3.1.0",
+  "channel": "public",
+  "note_sha256": "372319da3525ff919a162beb8c285bcdcdcee4399e8c998ec1b94c1d3ab68378",
+  "reviewed_by": "invminer-release-agent",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.26",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**TRAI (`TenQ`) Cross-Architecture Engine Upgrade (`Ampere` / `Ada` / `Blackwell` / `Turing`)**: Added zero-DRAM `SyncAmp` finalizer (`LDS.64` + zero-spill 1-round fused path), `Batched15` & lock-free SMEM XOR schedules, refined 3-way ABBA runtime probe, and `1M`/`2M` Ampere tile/slice tuning. Live InnovPool ABBA verified **`+2.13%`** (`320 W`) / **`+1.19%`** (`220 W`) on `RTX 3080`, **`+2.01%`** on `6x RTX 4070 SUPER` (`19.37 MH/s` steady), and zero-regression **`14.25 MH/s`** on `7x CMP 30HX` (`PL=85 W / +80 core`).",
+      "evidence": [
+        "commit:9bbee3b5",
+        "commit:427f4cb4",
+        "rtx3080:TRAI-ABBA-320W-220W-20261226",
+        "rig-005:6x4070S-TRAI-3m-20261226",
+        "rig-34601:7x30HX-TRAI-3m-85W80-20261226"
+      ]
+    },
+    {
+      "text": "**NEB (`1.1.0`) All-GPU Pipeline, Weak-CPU Multi-GPU Fix & Host RAM Reduction**: Generalized complete Stage-2 triple tables, `FullRowQueue` + inline Stage-2/3 refill (`SM 70`\u2013`SM 120`), 4-way Stage-1 (`SM 8x` PTX/pipe-add + `RotMode=12`), and eliminated weak-CPU multi-GPU starvation & block-switch `cprobe`/`SplitPlan` storms with a new SSE4.1 host verifier; resolved `SM 120` R615 startup crashes, TESS eviction stalls on 10 GB GPUs, and 8-GPU CMP 30HX random zero-hashrate initialization; generalized Linux native fatbin trimming (`-18%` to `-32%` host RAM across 30HX/40HX/50HX/3080). Verified across `7x CMP 30HX` (`2,248.64 MH/s` 60s, `VmHWM 523 MiB`, 3.7 GiB RAM / Celeron G1840), `6x RTX 4070 SUPER` (`8,278.85 MH/s` 60s, `VmHWM 790 MiB`), `Tesla V100` (`+3.5%` to `+6.6%`), and `RTX 3080` (`+0.83%` to `+1.46%` same-block, `-110 MiB` RAM).",
+      "evidence": [
+        "commit:1320140b",
+        "commit:9cef6ec9",
+        "commit:6939c5ac",
+        "commit:f46e89b4",
+        "commit:8f6d66db",
+        "commit:106643ee",
+        "commit:4b928272",
+        "rig-34601:7x30HX-NEB-3m-20261226",
+        "rig-005:6x4070S-NEB-3m-20261226",
+        "50HX:NEB-AB-20261226"
+      ]
+    },
+    {
+      "text": "**PROX (`Proxima`) Turing & Ampere/Ada Clean-Room SASS & Auto-Tune Upgrade**: Upgraded `SM 75` (`sm75-opt.cuda12.cubin`) and `SM 86` `zero15` schedules with `R_ONE` uniform-register fusion and inline `p0` tail handling, extended `zero0_b7` coverage to `381B`\u2013`383B` (`SM 75`/`SM 86`/`SM 89`), added a 3 ms hardware DP4A micro-probe removing model hardcoding, and tuned host job-switch latency (`Pace::seed()` + lazy constant loading). Live InnovPool verified **`+0.3%` to `+1.05%`** on `CMP 30HX` (`+0.67%` 7-GPU), **`+0.36%`** on `RTX 3080`, and **`44.28 GH/s`** steady on `6x RTX 4070 SUPER`.",
+      "evidence": [
+        "commit:1660d5d6",
+        "commit:e8b693e4",
+        "commit:192f7f64",
+        "commit:c4f1a5db",
+        "commit:12294c60",
+        "rig-34601:7x30HX-PROX-3m-20261226",
+        "rig-005:6x4070S-PROX-3m-20261226",
+        "rtx3080:PROX-ABBA-20261226"
+      ]
+    },
+    {
+      "text": "**QUAN & Z0 (`Poseidon2` / `QPoW`) Full Five-Architecture SASS & Z0 Multi-Page Pipeline**: Deployed architecture-wide all-same-bank S-box scheduling, native `LDCU.128` constant loads (`SM 86` / `SM 120`), `Ada` L0I sync tuning (`SM 89`), `Turing` serialized production geometry (`SM 75` / `SM 75_small`), `Volta` `SM 70` CUDA 12.2 compatibility fix (`R535`/`R550` startup fix), and Z0 multi-page `Prefix32` pipelining. Live InnovPool ABBA verified **`+0.95%` to `+1.77%`** on `RTX 3080`, **`+0.92%` to `+1.15%`** on `Tesla V100`, **`+0.63%` to `+0.96%`** on `RTX 4090`/`4070 Ti`, **`+0.58%` to `+0.91%`** on `RTX 5070`/`5060`, and **`+0.20%` to `+0.75%`** on `CMP 30HX`/`40HX`.",
+      "evidence": [
+        "commit:d73d69e6",
+        "commit:3caee3f2",
+        "commit:527cb934",
+        "commit:fc6c3628",
+        "rtx3080:QUAN-Z0-ABBA-20261226",
+        "V100:QUAN-Z0-ABBA-20261225",
+        "rtx5070-5060:QUAN-Z0-ABBA-20261225",
+        "rig-34601:7x30HX-QUAN-Z0-20261226"
+      ]
+    },
+    {
+      "text": "**NOID Persistent-Kernel Autotune & Multi-Rig Stability Gates**: Fixed persistent-kernel 1-wave autotune/clamping batch alignment, even-`npt` pair alignment, and external `_p0` module loading (`+1.44%` on `RTX 3080`, `+1.28%` on `6x RTX 4070 SUPER`, `63.24 MH/s` on `7x CMP 30HX`). Extended multi-GPU live-pool soak testing passed across `7x CMP 30HX`, `6x RTX 4070 SUPER`, `CMP 40HX`, `CMP 50HX`, and Windows x64 (`RTX 3070 Ti`), keeping the dual-CUDA HiveOS / mmpOS archive compact at **47.59 MiB** (`< 48 MiB`).",
+      "evidence": [
+        "commit:82686a79",
+        "commit:a5089c83",
+        "rig-34601:7x30HX-7coin-soak-20261226",
+        "rig-005:6x4070S-soak-20261226",
+        "40HX:5001-lock-7coin-20261226",
+        "50HX:7coin-20261226",
+        "win-60402:7coin-selftest-live-20261226"
+      ]
+    }
+  ]
+}
