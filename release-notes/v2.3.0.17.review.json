@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "2.3.0.17",
   "channel": "public",
-  "note_sha256": "59f7503d03e31dc6ce63719272bc3ee30f8d9aa6687b04166ea9012b4317e8ac",
+  "note_sha256": "73acf3ede6f532f85f6b1f16d3750061fd7d6c151efbf0f4fb9a94e6a4c10bc7",
   "reviewed_by": "invminer-release-agent",
   "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.16",
   "checks": {
@@ -14,7 +14,7 @@
   },
   "changes": [
     {
-      "text": "**Tenrai (`TRAI` / TenQ) CMP 30HX SM75 Store-Policy Fix & Performance Boost**: Fixed the `v2.3.0.16` mixed `ST.E.128` / `STG.E.128` cache-policy regression on `CMP 30HX` by adding dedicated SM75 `tenq_search_cmp30` (Epochs 3\u20138, unified evict-first stores) and `tenq_final_cmp30` schedules while keeping all other GPUs untouched. Verified on a 7\u00d7 `CMP 30HX` / 3.7 GiB RAM rig (`--oc-core-lock 1410 --oc-core-offset 120 --oc-power-limit 100`, Epoch 4 live pool): **`13.93 MH/s`** steady total (**`1.99 MH/s`** per card, **`+3.76%`** vs `v2.3.0.16` and **`+1.63%`** vs `v2.3.0.15`) at **`VmHWM = 674.9 MiB`** host RAM and **`13.79%`** single-core CPU; single-card `75 W / +100 MHz` matched runs measured **`+3.07%`** vs `v2.3.0.16` and **`+2.35%`** vs `v2.3.0.15`.",
+      "text": "**Tenrai (`TRAI` / TenQ) CMP 30HX SM75 Store-Policy Fix & Performance Boost**: Fixed the `v2.3.0.16` mixed `ST.E.128` / `STG.E.128` cache-policy regression on `CMP 30HX` by adding dedicated SM75 `tenq_search_cmp30` (Epochs 3–8, unified evict-first stores) and `tenq_final_cmp30` schedules while keeping all other GPUs untouched. Verified on a 7× `CMP 30HX` / 3.7 GiB RAM rig (`--oc-core-lock 1410 --oc-core-offset 120 --oc-power-limit 100`, Epoch 4 live pool): **`13.93 MH/s`** steady total (**`1.99 MH/s`** per card, **`+3.76%`** vs `v2.3.0.16` and **`+1.63%`** vs `v2.3.0.15`) at **`VmHWM = 674.9 MiB`** host RAM and **`13.79%`** single-core CPU; single-card `75 W / +100 MHz` matched runs measured **`+3.07%`** vs `v2.3.0.16` and **`+2.35%`** vs `v2.3.0.15`.",
       "evidence": [
         "commit:8a06c493",
         "commit:d1715e3a",

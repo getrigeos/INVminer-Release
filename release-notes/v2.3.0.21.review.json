@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "2.3.0.21",
   "channel": "public",
-  "note_sha256": "06439c2e4114efbd7ac5886018e77a14b4180e1de01356642563bd9c21df4b1b",
+  "note_sha256": "ad5aa7282b2099ce1ba33250a88a38fd76c4f8cc27192faa47728ef2729410f7",
   "reviewed_by": "invminer-release-agent",
   "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.20",
   "checks": {
@@ -14,7 +14,7 @@
   },
   "changes": [
     {
-      "text": "**TRAI Volta (`V100`) & Turing (`CMP 30HX / 40HX`) CUDA Kernel Optimizations**: Introduced zero-eviction Volta Quad-Planar scheduling, Turing persistent 1-warp/BRX finalizer and partial-SM balancing, contiguous per-device nonce lanes, and resilient Turing 1-warp probe recovery, while trimming unused `sm_70`/`sm_75` kernel variants. Live-verified on a 7\u00d7 `CMP 30HX` rig (`1410 MHz / 7000 MHz / PL 100 W`, steady throughput `~14.96 MH/s` / `~2.14 MH/s` per card, `+7%` to `+8%` vs v2.3.0.20, `922 MiB` peak miner RAM, `6.6%` miner CPU) and `Tesla V100-PCIE-16GB` (`5.51\u20135.78 MH/s` at `213\u2013220 W`, `25.0\u201325.8 kH/W`).",
+      "text": "**TRAI Volta (`V100`) & Turing (`CMP 30HX / 40HX`) CUDA Kernel Optimizations**: Introduced zero-eviction Volta Quad-Planar scheduling, Turing persistent 1-warp/BRX finalizer and partial-SM balancing, contiguous per-device nonce lanes, and resilient Turing 1-warp probe recovery, while trimming unused `sm_70`/`sm_75` kernel variants. Live-verified on a 7× `CMP 30HX` rig (`1410 MHz / 7000 MHz / PL 100 W`, steady throughput `~14.96 MH/s` / `~2.14 MH/s` per card, `+7%` to `+8%` vs v2.3.0.20, `922 MiB` peak miner RAM, `6.6%` miner CPU) and `Tesla V100-PCIE-16GB` (`5.51–5.78 MH/s` at `213–220 W`, `25.0–25.8 kH/W`).",
       "evidence": [
         "commit:73fdac91",
         "commit:ac548fa2",

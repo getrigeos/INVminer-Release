@@ -44,9 +44,15 @@ Every public INVminer release on `getrigeos/INVminer-Release` MUST carry valid R
 - Post-publish (live readback): `python3 scripts/check-release-signatures.py --version <version> --live` (automatically invoked by `scripts/check-flysheets.py --version <version> --check-urls --check-pools`) MUST PASS.
 - Downstream Windows wrapper (`getrigeos/INVminer-rigeos-win-release/sync_latest.py`) MUST verify `SHA256SUMS.txt.sig`, `RELEASE-MANIFEST.json.sig`, and `invminer-v<version>-windows-x86_64.zip.sig` against the trusted SPKI SHA-256 before wrapping or publishing.
 
-## Default Discord Release Announcement Template (Owner Policy, 2026-12-10)
+## Mandatory No-Competitor-Comparison Release Note Gate (Owner Policy, 2026-12-26)
+
+Every public INVminer Release Note, repository document, and Discord announcement MUST **NEVER** include any competitor comparison — neither named third-party miners nor anonymous phrasing (such as `vs. Other Public Miners`, `head-to-head`, `competitor`, or `竞品`). Report only INVminer's own measured performance and version-over-version improvements against previous INVminer releases.
+
+**Hard gate**: `python3 scripts/release_note_review.py` (invoked automatically by `bash scripts/check-public-release-repo.sh` and directly via `--check-text` / `--check-live-repo getrigeos/INVminer-Release`) blocks any Release Note containing competitor names, competitor comparisons, or forbidden regional wording.
+
+## Default Discord Release Announcement Template (Owner Policy, 2026-12-10, updated 2026-12-26)
 
 Every Discord release announcement MUST follow [docs/DISCORD-ANNOUNCEMENT-TEMPLATE.md](DISCORD-ANNOUNCEMENT-TEMPLATE.md) by default:
-- Never name specific competitor miners (`vs. Other Public Miners (same blocks)` / `对比同块其他公开矿工`).
+- Never include competitor names or competitor comparisons (compare only against previous INVminer releases).
 - Keep the structure compact: headline + 2-line summary + monospace benchmark table + links (no "Key Highlights" section and no multi-line footnotes below the table).
 - Always include the InnovLab Pool URL (`https://<coin>.innovlab.cc/`), official InnovLab Discord (`https://discord.gg/NDVsmSJ72X`), GitHub Release link, HiveOS URL, HiveOS/Windows flight sheets, and RigeOS Win Client link (GitHub public links only, strictly under Discord's 2,000-character limit per message).

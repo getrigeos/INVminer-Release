@@ -4,7 +4,7 @@ All future INVminer Discord release announcements MUST follow this template by d
 
 ## Rules
 
-1. **No competitor names**: Always compare neutrally as `vs. Other Public Miners (same blocks)` / `对比同块其他公开矿工`. Do not name specific competitor miners.
+1. **No competitor comparisons**: Never include competitor miner names or indirect competitor comparisons (compare only INVminer's own measured performance and gains vs previous INVminer releases).
 2. **Compact structure**:
    - Title + 2-line summary (fee policy + key change/compatibility).
    - Monospace ```text benchmark table (`0 invalid / 0 rejected`) + at most 1 short comparability note.
@@ -33,12 +33,12 @@ All future INVminer Discord release announcements MUST follow this template by d
 **0% dev fee on InnovLab Pool (TLS) · <EXT_FEE> on external pools**
 <ONE_LINE_KEY_CHANGE_AND_POOL_COMPATIBILITY>
 
-📊 **Measured on Identical Mainnet Blocks (`0 invalid / 0 rejected`)**
+📊 **Measured Performance**
 ```text
-GPU                   INVminer v<VERSION>   vs. Other Public Miners (same blocks)
----------------------------------------------------------------------------------
-<GPU_1>               <HASHRATE_1>          <ADVANTAGE_1>
-<GPU_2>               <HASHRATE_2>          <ADVANTAGE_2>
+GPU                   INVminer v<VERSION>   vs. Previous INVminer
+-----------------------------------------------------------------
+<GPU_1>               <HASHRATE_1>          <GAIN_1>
+<GPU_2>               <HASHRATE_2>          <GAIN_2>
 ```
 *(Optional 1-line comparability note, e.g., NEB hashrate depends on block models — always compare side-by-side on the same blocks.)*
 
@@ -65,12 +65,12 @@ GPU                   INVminer v<VERSION>   vs. Other Public Miners (same blocks
 **InnovLab 矿池（TLS）0% 抽水 · 外部矿池 <EXT_FEE> 抽水**
 <一句话核心改动与矿池兼容性说明>
 
-📊 **同主网区块实测表现（`0` 无效份额，同卡同块）**
+📊 **实测表现**
 ```text
-显卡                  INVminer v<VERSION>   对比同块其他公开矿工
-------------------------------------------------------------------
-<GPU_1>               <HASHRATE_1>          领先 <ADVANTAGE_1>
-<GPU_2>               <HASHRATE_2>          领先 <ADVANTAGE_2>
+显卡                  INVminer v<VERSION>   相对上一版本
+--------------------------------------------------------
+<GPU_1>               <HASHRATE_1>          <GAIN_1>
+<GPU_2>               <HASHRATE_2>          <GAIN_2>
 ```
 *（可选单行说明，例如：NEB 算力会随区块模型变化，欢迎在同区块下直接实测对比。）*
 

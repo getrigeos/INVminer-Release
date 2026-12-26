@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "2.3.0.16",
   "channel": "public",
-  "note_sha256": "2724e4ff26c4d98dd9af27d880d0e546863a6a25d514028e67d93a5d345b875f",
+  "note_sha256": "bc1941f001f2d4844e25ec76100d9e4e902e935ffded6b3ae75f2770773593f2",
   "reviewed_by": "invminer-release-agent",
   "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.15",
   "checks": {
@@ -14,7 +14,7 @@
   },
   "changes": [
     {
-      "text": "**PEARL (`--coin pearl` / `--coin prl`) & Upgraded QUAN / Z0 Engine (Synced with PFminer v2.4.9)**: Added full PEARL GEMM PoUW and upgraded QUAN / Z0 Poseidon2 CUDA engines covering NVIDIA Volta through Blackwell (`sm_61`\u2013`sm_120`, native Windows MSVC x64 + Linux CUDA 12/13). Measured on `RTX 3070 Ti` (Windows x64): `QUAN` **`67.17 MH/s`**, `Z0` **`67.02 MH/s`**. Fee policy aligns with PFminer (`0%` on PF Pool, `1%` on external pools), with `QUAN` additionally keeping **`0%`** on InnovPool / InnovLab TLS pools.",
+      "text": "**PEARL (`--coin pearl` / `--coin prl`) & Upgraded QUAN / Z0 Engine (Upgraded Poseidon2 Engine)**: Added full PEARL GEMM PoUW and upgraded QUAN / Z0 Poseidon2 CUDA engines covering NVIDIA Volta through Blackwell (`sm_61`–`sm_120`, native Windows MSVC x64 + Linux CUDA 12/13). Measured on `RTX 3070 Ti` (Windows x64): `QUAN` **`67.17 MH/s`**, `Z0` **`67.02 MH/s`**. Fee policy: `0%` on PF Pool, `1%` on external pools, with `QUAN` additionally keeping **`0%`** on InnovPool / InnovLab TLS pools.",
       "evidence": [
         "commit:f4072b13",
         "commit:a8aef3ad",
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "text": "**Tenrai (`TRAI` / TenQ) AMD Auto-Detection, Performance & Low-RAM Multi-GPU Optimization**: Automatically detects AMD OpenCL GPUs alongside CUDA, boosts AMD `Radeon VII (gfx906)` / RDNA / CDNA throughput, reduces host CPU wakeup overhead on CMP 30HX / 40HX / 50HX, and defers NEB kernel unpacking on non-NEB runs. Verified on a 7\u00d7 `CMP 30HX` / 3.7 GiB RAM rig (`--oc-core-lock 1410 --oc-core-offset 120 --oc-power-limit 100`): **`13.50\u201313.61 MH/s`** steady total (`1.92\u20131.95 MH/s` per card) at flat **`VmHWM = 675.1 MiB`** host RAM (`-37.0%` vs `1,072 MiB`).",
+      "text": "**Tenrai (`TRAI` / TenQ) AMD Auto-Detection, Performance & Low-RAM Multi-GPU Optimization**: Automatically detects AMD OpenCL GPUs alongside CUDA, boosts AMD `Radeon VII (gfx906)` / RDNA / CDNA throughput, reduces host CPU wakeup overhead on CMP 30HX / 40HX / 50HX, and defers NEB kernel unpacking on non-NEB runs. Verified on a 7× `CMP 30HX` / 3.7 GiB RAM rig (`--oc-core-lock 1410 --oc-core-offset 120 --oc-power-limit 100`): **`13.50–13.61 MH/s`** steady total (`1.92–1.95 MH/s` per card) at flat **`VmHWM = 675.1 MiB`** host RAM (`-37.0%` vs `1,072 MiB`).",
       "evidence": [
         "commit:f4072b13",
         "commit:a8aef3ad",

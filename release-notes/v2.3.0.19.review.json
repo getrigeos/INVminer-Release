@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "2.3.0.19",
   "channel": "public",
-  "note_sha256": "ca8cd18d2c8888fcb93b4325b8fb9c8c1551a140f9b174b425ba77eefe35b18b",
+  "note_sha256": "25c593d5efd6db32be88d686493fd268512fd85aed26475729cb2756d4608477",
   "reviewed_by": "invminer-release-agent",
   "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.18",
   "checks": {
@@ -14,7 +14,7 @@
   },
   "changes": [
     {
-      "text": "**PROX Native AMD OpenCL Backend (Auto-Detect, Zero CUDA Dependency)**: Added a native OpenCL backend for `PROX` supporting AMD GCN5 (`gfx906`, e.g. Radeon VII) and RDNA2/3/4 discrete GPUs with automatic discrete GPU detection, default integrated-GPU exclusion, and zero `libcuda.so.1` dependency on pure-AMD rigs. Live-verified on a 5× Radeon VII rig (`12.31–12.40 GH/s` total, `2.476 GH/s` per card, `+29%` vs ProxiChorizo) and an RX 6650 XT (`1.464 GH/s` at 52 W).",
+      "text": "**PROX Native AMD OpenCL Backend (Auto-Detect, Zero CUDA Dependency)**: Added a native OpenCL backend for `PROX` supporting AMD GCN5 (`gfx906`, e.g. Radeon VII) and RDNA2/3/4 discrete GPUs with automatic discrete GPU detection, default integrated-GPU exclusion, and zero `libcuda.so.1` dependency on pure-AMD rigs. Live-verified on a 5× Radeon VII rig (`12.31–12.40 GH/s` total, `2.476 GH/s` per card) and an RX 6650 XT (`1.464 GH/s` at 52 W).",
       "evidence": [
         "commit:d820982e",
         "crates/coins/proxima/src/opencl.rs",

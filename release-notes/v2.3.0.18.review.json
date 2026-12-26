@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "2.3.0.18",
   "channel": "public",
-  "note_sha256": "b4f1a23d8c44848853c46e9ab2a33592ea9471e4a7ff83d1ca6b8b7ab3914588",
+  "note_sha256": "719cd73eba427a579925523b0d197bbc32e1add99ef8dc77f14eeba6bf3beff0",
   "reviewed_by": "invminer-release-agent",
   "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.17",
   "checks": {
@@ -14,7 +14,7 @@
   },
   "changes": [
     {
-      "text": "**Multi-GPU Single-Card Fault Isolation & Automatic Sticky CUDA Quarantine (PFminer Two-Tier Parity)**: Fixed a multi-GPU stability bug where one GPU hitting a sticky UVA-poisoning CUDA fault (such as `CUDA_ERROR_ILLEGAL_ADDRESS` / `Xid 31` or `CUDA_ERROR_LAUNCH_FAILED`) or dropping off the PCIe bus caused healthy peer GPUs to stop mining or spin in 15-second `reprobe_device` loops. The shared runtime (`TRAI`, `PROX`, `QUAN`, `Z0`, `MCA`, `NOID`, `NEB`, `PRL`) now classifies GPU failures into two tiers: (1) process-poisoning sticky CUDA faults across all 10 driver codes (`214, 700, 702, 710, 714\u2013719`) are intercepted before `rebuild()` across mining batches, control/fee windows, and startup opens, atomically locking the first faulted GPU, exiting cleanly, and automatically restarting a fresh unpoisoned process with `--devices <remaining>` (`INVMINER_QUARANTINED_DEVICES` recorded; disable with `INVMINER_NO_AUTO_QUARANTINE=1`); (2) single-card hardware/bus loss across all 8 codes (`46, 100, 101, 201, 216, 217, 709, 999`) permanently isolates only the dropped GPU with zero rebuilds so all healthy peer GPUs continue mining uninterrupted.",
+      "text": "**Multi-GPU Single-Card Fault Isolation & Automatic Sticky CUDA Quarantine (Two-Tier Fault Isolation)**: Fixed a multi-GPU stability bug where one GPU hitting a sticky UVA-poisoning CUDA fault (such as `CUDA_ERROR_ILLEGAL_ADDRESS` / `Xid 31` or `CUDA_ERROR_LAUNCH_FAILED`) or dropping off the PCIe bus caused healthy peer GPUs to stop mining or spin in 15-second `reprobe_device` loops. The shared runtime (`TRAI`, `PROX`, `QUAN`, `Z0`, `MCA`, `NOID`, `NEB`, `PRL`) now classifies GPU failures into two tiers: (1) process-poisoning sticky CUDA faults across all 10 driver codes (`214, 700, 702, 710, 714–719`) are intercepted before `rebuild()` across mining batches, control/fee windows, and startup opens, atomically locking the first faulted GPU, exiting cleanly, and automatically restarting a fresh unpoisoned process with `--devices <remaining>` (`INVMINER_QUARANTINED_DEVICES` recorded; disable with `INVMINER_NO_AUTO_QUARANTINE=1`); (2) single-card hardware/bus loss across all 8 codes (`46, 100, 101, 201, 216, 217, 709, 999`) permanently isolates only the dropped GPU with zero rebuilds so all healthy peer GPUs continue mining uninterrupted.",
       "evidence": [
         "commit:ceedeef9",
         "crates/miner-runtime/src/runtime/worker.rs",
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "text": "**TRAI Multi-GPU Startup Exclusion & Low-RAM Verification**: Hardened `TRAI` start-up device opening so a GPU that has already fallen off the bus is excluded immediately without burning startup retries while healthy peer GPUs start mining right away. Live-verified on a 7\u00d7 `CMP 30HX` / 3.7 GiB RAM rig (`--oc-core-lock 1410 --oc-core-offset 120 --oc-power-limit 100`, Epoch 4 live pool): `7/7` GPUs healthy, steady `INVMINER RSS = 675 MiB`, `INVMINER CPU = 8.1%`, automatic OC restoration and clean VRAM release on exit.",
+      "text": "**TRAI Multi-GPU Startup Exclusion & Low-RAM Verification**: Hardened `TRAI` start-up device opening so a GPU that has already fallen off the bus is excluded immediately without burning startup retries while healthy peer GPUs start mining right away. Live-verified on a 7× `CMP 30HX` / 3.7 GiB RAM rig (`--oc-core-lock 1410 --oc-core-offset 120 --oc-power-limit 100`, Epoch 4 live pool): `7/7` GPUs healthy, steady `INVMINER RSS = 675 MiB`, `INVMINER CPU = 8.1%`, automatic OC restoration and clean VRAM release on exit.",
       "evidence": [
         "commit:ceedeef9",
         "crates/coins/trai/src/adapter.rs",

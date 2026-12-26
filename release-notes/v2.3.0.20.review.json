@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "2.3.0.20",
   "channel": "public",
-  "note_sha256": "279feb11d6323d58ec98e09c8962cabfb07689a4a33371e000df633e7a4f1f8f",
+  "note_sha256": "6efbe8e3a3daa235fa8919251de5d6495156a10397eae975925d2e9a04f2f431",
   "reviewed_by": "invminer-release-agent",
   "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.0.19",
   "checks": {
@@ -14,7 +14,7 @@
   },
   "changes": [
     {
-      "text": "**TRAI AMD GCN5 Cross-Epoch Stability & Throughput Fix (Radeon VII / `gfx906`)**: Resolved the `-5%` steady-state hashrate drop that occurred on certain Tenrai epochs (such as Epoch 5) on AMD GCN5 (`gfx906`) GPUs by automatically detecting sub-optimal register-pressure wave packing at epoch compile time and promoting affected epoch kernels to symmetric 2 waves/SIMD, while disabling automatic host-split calibration by default on AMD rigs to prevent low-bandwidth PCIe regressions. Live-verified on a 5\u00d7 Radeon VII rig at Epoch 5 (`14.62 MH/s` total, `2.924 MH/s` per card, `+5.3%` recovery vs v2.3.0.19; `912 MiB` RSS, `3.2%` CPU).",
+      "text": "**TRAI AMD GCN5 Cross-Epoch Stability & Throughput Fix (Radeon VII / `gfx906`)**: Resolved the `-5%` steady-state hashrate drop that occurred on certain Tenrai epochs (such as Epoch 5) on AMD GCN5 (`gfx906`) GPUs by automatically detecting sub-optimal register-pressure wave packing at epoch compile time and promoting affected epoch kernels to symmetric 2 waves/SIMD, while disabling automatic host-split calibration by default on AMD rigs to prevent low-bandwidth PCIe regressions. Live-verified on a 5× Radeon VII rig at Epoch 5 (`14.62 MH/s` total, `2.924 MH/s` per card, `+5.3%` recovery vs v2.3.0.19; `912 MiB` RSS, `3.2%` CPU).",
       "evidence": [
         "commit:afe97571",
         "commit:5d9c54ac",
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "text": "**NEB Sparse Kernel & Multi-Architecture Optimization (`CMP 30HX / 40HX`, Ampere, Ada, Blackwell)**: Added `KMAX=5` lean ALU specialization, TU116 (`CMP 30HX` / GTX 16) zero-spill FP16 (`HFMA2`) score accumulation, adaptive sparse overflow recovery (`ov_max_ent`) for high-density blocks, `SM89` 3-input `IADD3` accumulation, and balanced multi-slice L2 tiling on Turing/Ampere GPUs. Verified live on `RTX 4090` (`2,401\u20132,424 MH/s` on InnovPool; `284.2 MH/s` high-density / `417.2 MH/s` mid-density / `1,419.0 MH/s` normal-density benchmarks), `CMP 40HX` (`395.9\u2013396.2 MH/s` live), and `RTX 3070 Ti` Windows (`210.6\u2013217.2 MH/s` live).",
+      "text": "**NEB Sparse Kernel & Multi-Architecture Optimization (`CMP 30HX / 40HX`, Ampere, Ada, Blackwell)**: Added `KMAX=5` lean ALU specialization, TU116 (`CMP 30HX` / GTX 16) zero-spill FP16 (`HFMA2`) score accumulation, adaptive sparse overflow recovery (`ov_max_ent`) for high-density blocks, `SM89` 3-input `IADD3` accumulation, and balanced multi-slice L2 tiling on Turing/Ampere GPUs. Verified live on `RTX 4090` (`2,401–2,424 MH/s` on InnovPool; `284.2 MH/s` high-density / `417.2 MH/s` mid-density / `1,419.0 MH/s` normal-density benchmarks), `CMP 40HX` (`395.9–396.2 MH/s` live), and `RTX 3070 Ti` Windows (`210.6–217.2 MH/s` live).",
       "evidence": [
         "commit:afe97571",
         "commit:53ce2fb1",

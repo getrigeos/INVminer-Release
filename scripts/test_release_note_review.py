@@ -89,6 +89,31 @@ class NoteReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "one Changes"):
             self.check()
 
+    def test_competitor_name_blocks(self):
+        bad = self.text.replace("RTX 4090.", "RTX 4090 (+5% vs ForgeMiner v2.2.1).")
+        self.note.write_text(bad)
+        self.record["note_sha256"] = hashlib.sha256(bad.encode()).hexdigest()
+        self.record["changes"][0]["text"] = "Improve NOID on RTX 4090 (+5% vs ForgeMiner v2.2.1)."
+        self.save()
+        with self.assertRaisesRegex(ValueError, "policy violation"):
+            self.check()
+
+    def test_indirect_competitor_comparison_blocks(self):
+        bad = self.text + "\nMeasured vs Other Public Miners on same blocks.\n"
+        self.note.write_text(bad)
+        self.record["note_sha256"] = hashlib.sha256(bad.encode()).hexdigest()
+        self.save()
+        with self.assertRaisesRegex(ValueError, "policy violation"):
+            self.check()
+
+    def test_chinese_competitor_comparison_blocks(self):
+        bad = self.text + "\n同档位领先竞品 5%。\n"
+        self.note.write_text(bad)
+        self.record["note_sha256"] = hashlib.sha256(bad.encode()).hexdigest()
+        self.save()
+        with self.assertRaisesRegex(ValueError, "policy violation"):
+            self.check()
+
 
 if __name__ == "__main__":
     unittest.main()
