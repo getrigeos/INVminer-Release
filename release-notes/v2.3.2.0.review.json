@@ -1,6 +1,53 @@
 {
+  "schema": 1,
   "version": "2.3.2.0",
-  "pass": true,
-  "policy": "no-competitor-comparison, no-restricted-region-terms, github-links-only, innovpool-preferred",
-  "source_commit": "5742217ebf6846bd7bbec8ed7c5dbd2a8b46511e"
+  "channel": "public",
+  "note_sha256": "b789c24eedba4ae9080992767fd319861d723473d37fd9da3b3e8022d96fd483",
+  "reviewed_by": "invminer-release-agent",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.1.0",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**Unified Single-Binary Linux Packaging, Embedded Offline `neb-datasets.bin` & Strict ABI Floor (`GLIBC <= 2.30` / `GLIBCXX <= 3.4.21`)**: Consolidated `NEB` into the single `./invminer` binary (removing the split `cuda13/invminer` path that triggered `GLIBCXX_3.4.30` startup link errors on Ubuntu 22.04 / R580+ rigs), bundled `neb-datasets.bin` directly into `invminer-2.3.2.0.tar.gz` (**43.08 MiB**, `< 48 MiB`), `invminer-v2.3.2.0-linux-x86_64-cuda12.tar.gz`, `invminer-v2.3.2.0-linux-x86_64-cuda13.tar.gz`, and `invminer-v2.3.2.0-windows-x86_64.zip` for immediate offline cold start, and hardened `h-select.py`, `mmp-launch.sh`, and `vhtos-launch.sh` to fail closed on ABI or `HIVEOS-BUNDLE.json` integrity mismatches.",
+      "evidence": [
+        "commit:9b1b51d54",
+        "commit:5742217eb",
+        "ABI_GATE:max_GLIBC=2.30,max_GLIBCXX=3.4.21",
+        "rig-34601:empty-dir-coldstart-NEB-7x30HX-20261229"
+      ]
+    },
+    {
+      "text": "**Multi-GPU Startup Safety, OC Zero-Interference & Fault-Isolation Hardening**: Bounded `TRAI` startup layout probing with fail-safe fallback to steady-state kernels, eliminated swallowed `set_max_dyn_smem` errors, and added Pascal `sm_60`/`sm_61` dispatch guards so 7–12 GPU rigs cold-start cleanly without triggering 120s watchdog isolation; enforced strict OC zero-interference when no `--oc-*` flags are passed while preserving native `CMP 30HX`/`40HX`/`50HX` `5001`/`5000 MHz` memory locking without `nvtool`; fixed `NEB` per-pool user/password/protocol preservation and OS launcher duplicate CLI flag overrides (`--dataset`, `--plain`, `--stats`), `Z0` Sticky CUDA host auto-quarantine handoff, Windows `gpu_claim` `PermissionDenied` handling, `QUAN`/`Z0` AMD OpenCL batch overflow and async DMA lifetime, and CLI compatibility aliases (`--algo`, `--password`, `--config` without `--coin`).",
+      "evidence": [
+        "commit:9b1b51d54",
+        "commit:e39042d05",
+        "cargo-test:invminer-gpu-oc",
+        "rig-34601:GateA-GateB-GateD-20261229"
+      ]
+    },
+    {
+      "text": "**Windows `NEB` Steady-State Autotune Fix & Multi-Coin Verification**: Upgraded `vendor/neb/pow/gpu/drv/neb_drv_host.cpp` with a 4-pass warm-up plus mirrored 2-pass steady-state configuration probe, preventing cold-boost power-limit throttling on power-limited Ampere GPUs (live Windows `RTX 3070 Ti` @ 120 W PL verified **`+7.58%`** vs `v2.3.0.26`, followed by 45-min `NEB`, 40-min `TRAI`, and 25-min `PROX` live soaks with clean VRAM cleanup).",
+      "evidence": [
+        "commit:193864b01",
+        "win-60402:RTX3070Ti-NEB-ABBA-120W-20261229",
+        "win-60402:NEB45m-TRAI40m-PROX25m-soak-20261229"
+      ]
+    },
+    {
+      "text": "**All-Architecture Performance Verification (`TRAI` / `NEB` / `PROX` / `QUAN` / `Z0` / `NOID`, Live InnovPool ABBA vs `v2.3.0.26`)**: Verified across `7x CMP 30HX` (`3.7 GiB RAM` / Celeron G1840), `CMP 40HX`, `CMP 50HX`, Windows `RTX 3070 Ti`, `RTX 4070 Ti`, `RTX 4060`, `RTX 5070 Ti`, and `RTX 5070` — **`TRAI`**: `RTX 4070 Ti` **`+8.02%`**, `CMP 40HX` (130 W) **`+4.92%`**, `RTX 5070 Ti` **`+3.21%`**, Windows `RTX 3070 Ti` **`+2.20%`**, `RTX 5070` **`+1.13%`**, `7x CMP 30HX` (`PL=85 W / +80 core`) **`+0.54%`** (`14.09 MH/s` 30-min soak, `VmHWM 828 MiB`); **`NEB`**: `RTX 5070 Ti` **`+8.54%`**, Windows `RTX 3070 Ti` **`+7.58%`**, `RTX 4060` **`+5.82%`**, `RTX 5070` **`+4.95%`**, `CMP 50HX` **`+1.22%` to `+3.60%`** (`-109 MiB` RSS), `CMP 40HX` **`+1.88%`** (`-102 MiB` RSS), `7x CMP 30HX` **`+1.43%`** (`1.98–2.17 GH/s` full 7-GPU rig at `VmHWM 666 MiB`, zero OOM); **`PROX`**: `7x CMP 30HX` **`+1.79%`** (`5.23 GH/s` 30-min soak), `RTX 4060` **`+1.05%`**, `CMP 40HX` (130 W) **`+0.91%`**, `RTX 5070` **`+0.72%`**, `RTX 5070 Ti` **`+0.66%`**, `RTX 4070 Ti` **`+0.27%`**; **`QUAN` / `Z0`**: `RTX 5070` **`+2.19%`** (`QUAN`) / **`+1.80%`** (`Z0`), `RTX 5070 Ti` **`+1.87%`** (`QUAN`) / **`+1.22%`** (`Z0`), `RTX 4060` **`+1.68%`**, Windows `RTX 3070 Ti` **`+1.59%`** (`QUAN`) / **`+2.23%`** (`Z0`), `RTX 4070 Ti` **`+1.50%`**, `CMP 40HX` **`+1.54%`** (`Z0`), `CMP 50HX` **`+0.90%`** (`Z0`), `7x CMP 30HX` **`+0.55%`** (`QUAN`); **`NOID`**: `CMP 50HX` **`+2.03%`**, `RTX 4070 Ti` **`+1.76%`**, `7x CMP 30HX` **`+1.62%`**, `CMP 40HX` **`+1.51%`** (`14.70 MH/s` 30-min soak).",
+      "evidence": [
+        "rig-34601:7x30HX-6coin-ABBA+90m-soak-20261229",
+        "01pool-quan-40hx:6coin-ABBA+110m-soak-20261229",
+        "01pool-quan-50hx:6coin-ABBA+110m-soak-20261229",
+        "win-60402:6coin-ABBA-20261229",
+        "60003:Ada-Blackwell-4GPU-ABBA-20261229"
+      ]
+    }
+  ]
 }
