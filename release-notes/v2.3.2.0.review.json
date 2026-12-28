@@ -1,0 +1,6 @@
+{
+  "version": "2.3.2.0",
+  "pass": true,
+  "policy": "no-competitor-comparison, no-restricted-region-terms, github-links-only, innovpool-preferred",
+  "source_commit": "5742217ebf6846bd7bbec8ed7c5dbd2a8b46511e"
+}
