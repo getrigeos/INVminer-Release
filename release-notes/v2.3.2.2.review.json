@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "version": "2.3.2.2",
+  "channel": "public",
+  "note_sha256": "c625f7af90bbae118b13ac66adb77820692bfc2d658c8b561db8c8a97226f39c",
+  "reviewed_by": "invminer-release-agent",
+  "reference_release": "https://github.com/getrigeos/INVminer-Release/releases/tag/v2.3.2.1",
+  "checks": {
+    "current_user_visible_changes_only": true,
+    "previous_release_format_reviewed": true,
+    "commands_downloads_fees_and_compatibility_checked": true,
+    "performance_claims_supported": true,
+    "internal_process_details_kept_in_validation_records": true
+  },
+  "changes": [
+    {
+      "text": "**`TRAI` Turing (`sm_75`) Full-SM Generalization & Prebuilt Epoch `m9..m18` SASS (`TRAI` Turing \u5168\u578b\u53f7\u6cdb\u5316\u4e0e `m9..m18` \u9884\u7f16\u6838)**: Generalized `PlanarDag::Paired` and 4-wave scheduling to all Turing SM counts (previously gated to `<= 22` SMs, unlocking 24-SM `CMP 30HX` as well as `GTX 16` / `RTX 20` GPUs), added prebuilt hand-scheduled `sm_75` cubins for Epochs `m9..m18` with a `> 48 SM` PTX JIT guard, and extended the small-VRAM PCIe split probe grid to `[4, 6, 8, 10]` MiB \u2014 live InnovPool ABBA vs `v2.3.2.1`: `6x CMP 30HX` (`PL=85W +80`) **`+5.21%`** (`11.54 -> 12.14 MH/s`, `VmHWM 749.5 MiB`), `6x CMP 30HX` (`PL=80W +0`) **`+4.26%`** (`10.91 -> 11.37 MH/s`, `VmHWM 749.2 MiB`), `CMP 40HX` (`184W`) **`+0.14%`** (`2.966 -> 2.970 MH/s`, `-0.5W`, `-20 MiB` host RAM).",
+      "evidence": [
+        "commit:02df80079",
+        "commit:8f4d5ca47",
+        "rig-34601:6x30HX-TRAI-80W-85W-ABBA-20261230",
+        "01pool-quan-40hx:TRAI-ABBA-20261230"
+      ]
+    },
+    {
+      "text": "**`TRAI` `CMP 50HX` Startup Probe Stabilization (`TRAI` `CMP 50HX` \u542f\u52a8\u63a2\u6d4b\u9632\u6296\u52a8\u4fee\u590d)**: Added a dedicated `0.3%` mirrored `prefer_turing_k1` decision gate in `probe_turing_1w` so high-SM Turing GPUs consistently lock onto the faster `K=1` schedule instead of intermittently flipping to `K=2` under startup probe noise \u2014 live InnovPool ABBA vs `v2.3.2.1`: `CMP 50HX` (`156W`) **`+1.63%`** (`3.48 -> 3.54 MH/s`, `152.3W`, `VmHWM 452.6 MiB`).",
+      "evidence": [
+        "commit:c7eb1e427",
+        "commit:52b6aef25",
+        "01pool-quan-50hx:TRAI-ABBA-20261230"
+      ]
+    },
+    {
+      "text": "**`TRAI` Ada Lovelace (`sm_89`) `MegaBw23 + Planar2` Default & Blackwell Steady-State Verification (`TRAI` Ada \u9ed8\u8ba4\u67b6\u6784\u5347\u7ea7\u4e0e Blackwell \u7a33\u6001\u9a8c\u8bc1)**: Promoted `MegaBw23 + Planar2` to the default Ada `sm_89` layout across `RTX 4060`\u2013`RTX 4090` \u2014 live InnovPool ABBA vs `v2.3.2.1`: `RTX 4060` (stock) **`+1.53%`** (`1.974 -> 2.004 MH/s`), `RTX 4070 Ti` (`255W`) **`+0.28%`** (`3.712 -> 3.722 MH/s` with `-4.8W` lower power `220.9 -> 216.1W`, **`+2.51%`** efficiency), `RTX 5070 Ti` (`270W` cap) **`+0.15%`** (`6.635 -> 6.645 MH/s`).",
+      "evidence": [
+        "commit:8f4d5ca47",
+        "60003:4070Ti-4060-5070Ti-TRAI-ABBA-20261230"
+      ]
+    },
+    {
+      "text": "**Unified ABI & All-Coin Historical-Peak Zero-Regression Release Gate (\u7edf\u4e00 ABI \u4e0e\u5168\u5e01\u79cd\u5386\u53f2\u5cf0\u503c\u96f6\u56de\u9000\u95e8\u7981)**: Preserved single-binary Linux ABI (`GLIBC <= 2.30`, `GLIBCXX <= 3.4.21`), bundled offline `neb-datasets.bin` (`invminer-2.3.2.2.tar.gz` **44.81 MiB**, `< 48 MiB`), zero-interference default OC, native `CMP 30HX`/`40HX`/`50HX` `5001`/`5000 MHz` memory locking without `nvtool`, and enforced the 81-profile all-GPU historical-peak baseline ledger (`<= 0.5%` regression floor).",
+      "evidence": [
+        "commit:260ce53bf",
+        "commit:b062d8e68",
+        "commit:52b6aef25",
+        "ABI_GATE:max_GLIBC=2.30,max_GLIBCXX=3.4.21",
+        "source-audit-v2.3.2.2:p0=0,p1=0",
+        "benchmark-v2.3.2.2:7-entries-PASS"
+      ]
+    }
+  ]
+}
